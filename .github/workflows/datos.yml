@@ -3,10 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule: # hora UTC (Lima + 5): mañana, tarde y antes de cada tanda de partidos
-    - cron: '7 11,14,17,19,20 * * *'
-    - cron: '7,37 21,22,23,0,1,2,3 * * *'
-    - cron: '7 7 * * *'
+  schedule: # hora UTC (Lima + 5). GitHub atrasa o se salta algunas; por eso se intenta cada media hora
+    - cron: '13,43 0-7,11-23 * * *'
 permissions: {contents: write, pages: write, id-token: write}
 concurrency: {group: datos, cancel-in-progress: false}
 jobs:
