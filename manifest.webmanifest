@@ -27,5 +27,38 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "categories": [
+  "sports"
+ ],
+ "screenshots": [
+  {
+   "src": "descargar/1.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Los picks del día"
+  },
+  {
+   "src": "descargar/2.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La ficha de cada jugador"
+  },
+  {
+   "src": "descargar/3.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Todos los jugadores del partido"
+  },
+  {
+   "src": "descargar/4.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Bajas y quinteto"
+  }
  ]
 }

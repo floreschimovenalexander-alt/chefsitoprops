@@ -29,7 +29,7 @@ jobs:
       - name: Armar el sitio
         run: |
           mkdir _sitio
-          cp -r index.html sw.js manifest.webmanifest iconos datos _sitio/
+          cp -r index.html sw.js manifest.webmanifest iconos datos descargar _sitio/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: _sitio}

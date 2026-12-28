@@ -13,6 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Chefsito Props">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:title" content="Chefsito Props">
+<meta property="og:image" content="https://floreschimovenalexander-alt.github.io/chefsitoprops/descargar/portada.jpg">
+<meta property="og:url" content="https://floreschimovenalexander-alt.github.io/chefsitoprops/">
 <meta property="og:description" content="Picks de básquet del día con probabilidad, porqué y riesgo.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,7 +185,7 @@ nav{position:static;display:flex;border:0;padding:0;margin-left:26px;gap:6px;bac
 <div class="app" id="app">
 <main>
 <section id="s-picks">
-<div class="insta card"><p><b>Ponla en tu pantalla de inicio</b>Se abre como cualquier app y no ocupa casi nada.</p><button type="button" id="inst" class="on" hidden>Instalar</button></div>
+<div class="insta card"><p><b>Descarga la app</b>Es gratis y queda con su ícono en tu celular.</p><button type="button" id="inst" class="on" hidden>Descargar</button></div>
 <div class="sal"><h2 id="mar">Cargando los picks</h2><p id="frase">Un momento…</p></div>
 <div id="destaca"></div>
 <div class="tit"><h3>Partidos</h3><span id="cuantos"></span></div>
@@ -224,7 +226,6 @@ nav{position:static;display:flex;border:0;padding:0;margin-left:26px;gap:6px;bac
 <aside class="ficha" id="ficha" hidden aria-label="Ficha del pick"></aside>
 </div>
 <dialog id="edad"><h2>Solo para mayores de 18 años</h2><p>Aquí verás probabilidades y análisis de básquet. Ningún pick es seguro.</p><p><b>Los juegos y apuestas deportivas a distancia realizados en exceso pueden causar ludopatía.</b></p><p id="ed-no" hidden>Entonces esta app no es para ti. Puedes cerrarla.</p><div class="acc"><button type="button" class="on" id="ed-si">Tengo 18 años o más</button><button type="button" id="ed-n">No</button></div></dialog>
-<dialog id="ios"><h2>Instalar en iPhone</h2><p>En Safari, toca el botón Compartir y elige <b>Agregar a inicio</b>.</p><div class="acc"><button type="button" class="on" id="ios-ok">Entendido</button></div></dialog>
 <script type="application/json" id="emb">null</script>
 <script>
 {
@@ -463,10 +464,10 @@ if(!RED&&self.claude?.use){db=await claude.use('db').catch(()=>null);if(db)escuc
 const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 if(!ls('mc.18')){$('edad').addEventListener('cancel',e=>e.preventDefault());$('edad').showModal()}
 $('ed-si').onclick=()=>{ls('mc.18','1');$('edad').close()};$('ed-n').onclick=()=>{$('ed-no').hidden=false};
-let pr=null;const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e;$('inst').hidden=false});addEventListener('appinstalled',()=>{$('inst').hidden=true});
-if(ios&&!dentro)$('inst').hidden=false;
-$('inst').onclick=async()=>{if(pr){pr.prompt();await pr.userChoice;pr=null;$('inst').hidden=true}else $('ios').showModal()};$('ios-ok').onclick=()=>$('ios').close();
+// botón de descarga: si el navegador deja instalar de una vez, lo hace; si no, lleva a los pasos
+let pr=null;const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!dentro;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e});addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').onclick=async()=>{if(!pr){location.href='descargar/';return}const p=pr;pr=null;p.prompt();if((await p.userChoice).outcome=='accepted')$('inst').hidden=true};
 if('serviceWorker' in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
