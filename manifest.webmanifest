@@ -8,8 +8,8 @@
  "id": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#12141c",
- "theme_color": "#12141c",
+ "background_color": "#0f1117",
+ "theme_color": "#0f1117",
  "icons": [
   {
    "src": "iconos/icono-192.png",
@@ -51,14 +51,14 @@
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Todos los jugadores del partido"
+   "label": "Los partidos de hoy"
   },
   {
    "src": "descargar/4.jpg",
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Bajas y quinteto"
+   "label": "Todos los jugadores del partido"
   }
  ]
 }
