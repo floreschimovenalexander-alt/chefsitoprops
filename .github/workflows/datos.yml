@@ -1,0 +1,37 @@
+name: Datos y publicación
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule: # hora UTC (Lima + 5): mañana, tarde y antes de cada tanda de partidos
+    - cron: '7 11,14,17,19,20 * * *'
+    - cron: '7,37 21,22,23,0,1,2,3 * * *'
+    - cron: '7 7 * * *'
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: datos, cancel-in-progress: false}
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: '${{ steps.sitio.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Bajar partidos y calcular
+        run: node robot/robot.mjs
+        continue-on-error: true
+      - name: Guardar
+        run: |
+          git config user.name "robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos robot/partidos
+          git diff --cached --quiet || (git commit -m "Datos al día" && git pull --rebase && git push)
+      - name: Armar el sitio
+        run: |
+          mkdir _sitio
+          cp -r index.html sw.js manifest.webmanifest iconos datos _sitio/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: _sitio}
+      - id: sitio
+        uses: actions/deploy-pages@v4
