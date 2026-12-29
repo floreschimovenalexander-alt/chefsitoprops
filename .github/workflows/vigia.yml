@@ -1,4 +1,5 @@
-# Cada 10 minutos, de 16:00 a 22:40 (hora de Lima), pide que se lean otra vez bajas y quintetos y se publique la app.
+# De 16:00 a 22:40 (hora de Lima) pide que se lean otra vez bajas y quintetos y se publique la app:
+# cada 10 minutos, y cada 4 cuando faltan 45 minutos o menos para un partido (ahí salen los quintetos confirmados).
 # Se detiene solo cuando ya empezaron todos los partidos o no hay. Para apagarlo: Actions > Vigía de la tarde > Disable workflow.
 name: Vigía de la tarde
 on:
@@ -18,9 +19,13 @@ jobs:
             H=$(TZ=America/Lima date +%H%M); D=$(TZ=America/Lima date +%F)
             if [ "$H" -lt 1600 ] || [ "$H" -gt 2240 ]; then echo "Fuera de hora: $H"; break; fi
             gh workflow run datos.yml -R "$R" --ref main && echo "$H: pedido"
-            sleep 150
-            F=$(gh api "repos/$R/contents/datos/$D.json" -H 'Accept: application/vnd.github.raw' | jq '[.partidos[]|select(.st=="pre")]|length' || echo 1)
-            echo "$H: por empezar $F"
+            sleep 75
+            gh api "repos/$R/contents/datos/$D.json" -H 'Accept: application/vnd.github.raw' > /tmp/d.json || true
+            F=$(jq '[.partidos[]|select(.st=="pre")]|length' /tmp/d.json || echo 1)
             if [ "$F" = "0" ]; then echo "Ya empezaron todos"; break; fi
-            sleep 450
+            # minutos que faltan para el próximo partido
+            A=$(( 10#$(TZ=America/Lima date +%H) * 60 + 10#$(TZ=America/Lima date +%M) ))
+            M=$(jq --argjson a "$A" '[.partidos[]|select(.st=="pre")|.h|split(":")|((.[0]|tonumber)*60+(.[1]|tonumber))-$a]|map(select(.>=-15))|min // 99' /tmp/d.json || echo 99)
+            echo "$H: por empezar $F, el próximo en $M min"
+            if [ "$M" -le 45 ]; then sleep 165; else sleep 525; fi
           done
