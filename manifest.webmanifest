@@ -44,7 +44,7 @@
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "La ficha de cada jugador"
+   "label": "Combinadas del día"
   },
   {
    "src": "descargar/3.jpg",
@@ -58,7 +58,7 @@
    "sizes": "780x1688",
    "type": "image/jpeg",
    "form_factor": "narrow",
-   "label": "Todos los jugadores del partido"
+   "label": "Otros picks por partido"
   }
  ]
 }
