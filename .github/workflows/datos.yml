@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   schedule: # hora UTC (Lima + 5). GitHub atrasa o se salta algunas; por eso se intenta cada media hora
     - cron: '13,43 0-7,11-23 * * *'
-permissions: {contents: write, pages: write, id-token: write}
+permissions: {contents: write, pages: write, id-token: write, actions: write}
 concurrency: {group: datos, cancel-in-progress: false}
 jobs:
   datos:
@@ -33,3 +33,11 @@ jobs:
         with: {path: _sitio}
       - id: sitio
         uses: actions/deploy-pages@v4
+      # por la tarde deja andando el vigía que repite esto cada 10 minutos hasta el último partido
+      - name: Encender el vigía
+        if: github.actor != 'github-actions[bot]'
+        continue-on-error: true
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          H=$(TZ=America/Lima date +%H%M)
+          if [ "$H" -ge 1600 ] && [ "$H" -le 2230 ]; then gh workflow run vigia.yml -R "$GITHUB_REPOSITORY" --ref main; fi
