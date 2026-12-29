@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-app="5ead746a3b" data-tema="oscuro">
+<html lang="es" data-app="22493adb18" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <title>Chefsito Props</title>
@@ -424,7 +424,7 @@ ESP.tabla=f=>lee(A1+'scoreboard?dates='+f.replace(/-/g,''),1).then(s=>(s.events|
 ESP.plantel=t=>ESP.pl[t]??=(async()=>{if(!ESP.eq[t])await ESP.tabla(F0);if(!ESP.eq[t])throw Error('equipo');const r=await lee(A1+'teams/'+ESP.eq[t]+'/roster');return r.athletes.map(a=>({id:a.id,n:a.displayName,pos:(a.position?.abbreviation||'F').slice(-1),t,baja:a.injuries?.[0]?.status||''})).map((x,i)=>{if(r.athletes[i].jersey)DOR[nz(x.n)]=r.athletes[i].jersey;if(x.id){IDJ[t+'|'+nz(x.n)]=x.id;IDJ[nz(x.n)]=x.id}return x})})().catch(e=>{delete ESP.pl[t];throw e});
 ESP.log=(id,te='')=>ESP.lg[id+te]??=(async()=>{const c=LS.g('lg.'+F0+'.'+id+te,null);if(c)return c.map(x=>({e:x[0],d:x[1],o:x[2],h:x[3],T:x[4],m:x[5],P:x[6],R:x[7],A:x[8],t:x[9],s:x[10],bl:x[11],w:x[12],b:x[13]}));const j=await lee(A2+'athletes/'+id+'/gamelog'+(te?'?season='+te:'')),i=n=>j.names.findIndex(x=>x.startsWith(n)),im=i('minutes'),is=i('steals'),ib=i('blocks'),ip=i('points'),ir=i('totalRebounds'),ia=i('assists'),it=i('threePointFieldGoalsMade');const o=[];for(const s of j.seasonTypes||[]){if(/preseason/i.test(s.displayName))continue;for(const c of s.categories||[])if(c.type=='event')for(const x of c.events){const e=j.events[x.eventId],m=parseInt(x.stats[im])||0;if(!e||!m||e.leagueAbbreviation&&e.leagueAbbreviation!='NBA')continue;o.push({e:x.eventId,d:e.gameDate.slice(0,10),o:eq(e.opponent.abbreviation),h:e.atVs=='@'?0:1,T:eq(e.team?.abbreviation||''),m,P:+x.stats[ip],R:+x.stats[ir],A:+x.stats[ia],t:parseInt(x.stats[it]),s:+x.stats[is],bl:+x.stats[ib],w:(e.homeTeamScore-e.awayTeamScore)*(e.atVs=='@'?-1:1)})}}o.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.e-b.e);o.forEach((g,i)=>g.b=i&&(Date.parse(g.d)-Date.parse(o[i-1].d))/864e5<=1?1:0);LS.s('lg.'+F0+'.'+id+te,o.map(g=>[g.e,g.d,g.o,g.h,g.T,g.m,g.P,g.R,g.A,g.t,g.s,g.bl,g.w,g.b]));return o})().catch(e=>{delete ESP.lg[id+te];throw e});
 // bajas del momento: {equipo:{jugador:[nombre, 1 fuera / 0 en duda]}}
-ESP.bajas=()=>lee(A1+'injuries',1).then(j=>{const o={};for(const t of j.injuries||[])for(const x of t.injuries||[]){const a=x.athlete?.team?.abbreviation;if(a)(o[eq(a)]??={})[nz(x.athlete.displayName)]=[x.athlete.displayName,x.status=='Out'?1:0]}return o});
+ESP.bajas=()=>lee(A1+'injuries',1).then(j=>{const o={};for(const t of j.injuries||[])for(const x of t.injuries||[]){const a=x.athlete?.team?.abbreviation;if(a)(o[eq(a)]??={})[nz(x.athlete.displayName)]=[x.athlete.displayName,x.status=='Out'?1:0,Date.parse(x.date)||0]}return o});
 const hallar=(l,n)=>{const k=nz(n),x=l.find(a=>nz(a.n)==k);if(x)return x;const [ap,...r]=k.split(' ').reverse();return l.find(a=>{const q=nz(a.n).split(' ');return q.at(-1)==ap&&q[0][0]==k[0]})};
 // archivo del equipo que deja listo el robot; si no está, se lee ESPN jugador por jugador
 let LIGA=null;const EQF={};const anio=()=>{const [y,m]=F0.split('-').map(Number);return m>=8?y:y-1};
@@ -446,7 +446,8 @@ const vtxt=p=>{const v=valor(p),e=estado(p),c=gst(p.g).st=='fin'||p.ok!=null;if(
 const quint=(g,t)=>{const b=Object.values(BOX[g.g]?.[t]||{}).filter(x=>x.st).map(x=>x.n),c=b.length==5?b:ALI[g.g]?.[t];return c?{n:c,ok:1}:{n:g.q?.[t]||[],ok:g.qc?.includes(t)?1:0}};
 // titulares que ESPN marca antes del salto
 ESP.titulares=async(x,t,g)=>{const j=await lee('https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/'+x.id+'/competitions/'+x.id+'/competitors/'+ESP.eq[t]+'/roster',1),e=(j.entries||[]).filter(e=>e.starter);return e.length==5?e.map(e=>g.pl?.[t]?.find(p=>p[0]==e.playerId)?.[1]||(g.q?.[t]||[]).find(n=>nz(n).endsWith(nz(e.displayName||'?')))||e.displayName||'?'):null};
-const bajasDe=(g,t)=>BAJ&&F0==hoyL()?Object.values(BAJ[t]||{}):g.b?.[t]||[];
+// g.si: los que juegan según su noticia aunque ESPN los marque fuera; si ESPN cambia después, manda ESPN
+const bajasDe=(g,t)=>BAJ&&F0==hoyL()?Object.values(BAJ[t]||{}).filter(x=>!(g.si?.[nz(x[0])]>=(x[2]||0))):g.b?.[t]||[];
 const bajaDe=p=>{if(p.ok!=null||p.k=='TP'||p.k=='WIN'||p.n.includes('>')||valor(p)!=null)return '';const g=juego(p.g),b=bajasDe(g,eqDe(p)).find(x=>nz(x[0])==nz(p.n));if(b?.[1])return 'out';const q=quint(g,eqDe(p));return q.ok&&q.n.length==5&&!q.n.some(n=>nz(n)==nz(p.n))?'banca':b?'duda':''};
 // titulares esperados que cayeron después del último cálculo
 const caidos=g=>!BAJ||F0!=hoyL()||gst(g.g).st=='fin'?[]:[g.v,g.l].flatMap(t=>bajasDe(g,t).filter(x=>x[1]&&!(g.b?.[t]||[]).some(y=>y[1]&&nz(y[0])==nz(x[0]))&&(g.q?.[t]||[]).some(n=>nz(n)==nz(x[0]))).map(x=>x[0]));
