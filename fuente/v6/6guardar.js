@@ -1,0 +1,3 @@
+const guarda=async(id,ch)=>{const o={...(MAR[id]||{}),...ch};for(const k in o)if(!o[k])delete o[k];MAR={...MAR,[id]:o};pinta();if(db){try{const r=db.doc('marcas/'+F0+'_'+id);o.j||o.m?await r.set({f:F0,id,...o}):await r.delete()}catch(e){alert_('No se pudo guardar. Inténtalo otra vez.')}}else LS.s('mar.'+F0,MAR)};
+const alert_=t=>{$('frase').textContent=t};
+const mios=async(p,del)=>{if(db){try{del?await db.doc('propios/'+p.id).delete():await db.collection('propios').add({...p,f:F0})}catch(e){alert_('No se pudo guardar. Inténtalo otra vez.')}}else{MIOS=del?MIOS.filter(x=>x.id!=p.id):[...MIOS,{...p,id:'m'+Date.now()}];LS.s('mios.'+F0,MIOS);pinta()}};
