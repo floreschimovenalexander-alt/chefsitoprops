@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-app="ffd8948faf" data-tema="oscuro">
+<html lang="es" data-app="801d8f7c39" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <title>Chefsito Props</title>
@@ -554,7 +554,7 @@ return (QUE[MK]?`<p class="lead" style="margin-top:4px">${QUE[MK]}</p>`:'')+N.fi
 const pintaP=()=>{const t=enP()?TAB:'picks',i=['picks','combinadas','otros','altas'].indexOf(t);$('p-sub').style.setProperty('--i',i);$('p-sub').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',i==j);b.setAttribute('aria-pressed',i==j)});const rx=[...document.querySelectorAll('#h-picks .rail')].map(r=>r.scrollLeft);$('filas').innerHTML=t=='combinadas'?pCombi():t=='otros'?pOtros():t=='altas'?pAltas():pMej();document.querySelectorAll('#h-picks .rail').forEach((r,k)=>{r.scrollLeft=rx[k]||0});mesa();if(SEL)$('s-picks').querySelectorAll('[data-ab]').forEach(x=>x.classList.toggle('sel',x.dataset.ab==SEL))};
 const pinta=()=>{titulo();cinta();pintaP();partidos();alineas();mio();if(SEL)fichaV()};
 // la ficha abierta solo se vuelve a dibujar si cambió algo suyo
-const fichaV=()=>{const p=!esJ(SEL)&&busca(SEL);if(p){const k=JSON.stringify([SEL,DIA.f,valor(p),estado(p),bajaDe(p),gst(p.g).st,MAR[SEL]||0,MIOS.length,enMia(SEL)]);if(k==FK)return;FK=k}else FK='';ficha()};
+const fichaV=()=>{const p=!esJ(SEL)&&busca(SEL);if(p){const k=JSON.stringify([SEL,DIA.f,p.p,p.cu,valor(p),estado(p),bajaDe(p),gst(p.g).st,MAR[SEL]||0,MIOS.length,enMia(SEL)]);if(k==FK)return;FK=k}else FK='';ficha()};
 
 // ================= gráficos: la cancha es el gráfico
 const FI1=z=>.5*(1+Math.sign(z)*Math.sqrt(1-Math.exp(-2*z*z/Math.PI))),kk=x=>Math.max(0,Math.min(100,x)).toFixed(1);
@@ -895,6 +895,9 @@ const trae=async u=>{if(!EMB||PUB)try{const r=await fetch('datos/'+u+'.json',{ca
 const carga=async f=>{subs.forEach(u=>u());subs=[];F0=f;VIVO={g:{},v:{}};BOX={};ALI={};AT=0;MAR=LS.g('mar.'+f,{});MIOS=LS.g('mios.'+f,[]);XD={};XG='';FD={};ESP.pl={};ESP.lg={};for(const k in EQF)delete EQF[k];for(const k in RELH)delete RELH[k];const [d,j,lg]=await Promise.all([trae(f),IX.j?.includes(f)?trae(f+'-j'):null,IX.act?trae('liga'):null]);LIGA=lg;for(const x of Object.values(lg?.eq||{}))for(const n in x.d||{})DOR[nz(n)]=x.d[n];if(F0!=f)return;DIA=d||{partidos:[],picks:[]};DIA.f=f;JUG=j;indexaIds();
 if(!DIA.partidos.length&&RED)try{DIA.partidos=(await ESP.tabla(f)).map(x=>({g:x.g,v:x.g.split('@')[0],l:x.g.split('@')[1],h:x.ini.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',hour12:false}),st:x.st}))}catch(e){}
 $('hora').textContent=RED?'':'Esta es una muestra. En la app el marcador se lee solo.';if(DIA.partidos.some(p=>gst(p.g).st!='fin'))refresca();pinta();if(db)escucha(f)};
+// con la app abierta: si el robot publicó algo nuevo, cambia los picks ahí mismo, sin recargar
+let mirando=false;const alDia=async()=>{if(mirando||!RED||!DIA.f||F0!=hoyL()||document.hidden)return;mirando=true;try{const i=await fetch('datos/indice.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(i&&i.act&&i.act!=IX.act){const f=F0,[d,lg]=await Promise.all([fetch('datos/'+f+'.json',{cache:'no-store'}).then(r=>r.ok?r.json():null),trae('liga')]);if(d&&f==F0){const h=x=>JSON.stringify((x.picks||[]).map(p=>[p.id,p.li,p.p,p.cu]).sort())+JSON.stringify((x.partidos||[]).map(g=>[g.n,g.qc])),nuevo=h(d)!=h(DIA);IX=i;d.f=f;DIA=d;if(lg)LIGA=lg;for(const k in EQF)delete EQF[k];indexaIds();if(SEL&&!esJ(SEL)&&!busca(SEL))location.hash=TAB;pinta();rend();if(nuevo)dice('Picks y quintetos actualizados.')}}}catch(e){}finally{mirando=false}};
+setInterval(alDia,45e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(alDia,400)});
 const escucha=f=>{const no=()=>{};subs=[db.doc('dias/'+f).onSnapshot(s=>{if(s.exists){const d=s.data();DIA={...DIA,...d,partidos:d.partidos||DIA.partidos,picks:d.picks||DIA.picks};indexaIds();pinta()}},no),db.doc('vivo/'+f).onSnapshot(s=>{if(s.exists){VIVO={g:{},v:{},...s.data()};$('hora').textContent=VIVO.act?'Actualizado a las '+VIVO.act+'.':'';pinta()}},no),db.collection('marcas').where('f','==',f).onSnapshot(s=>{MAR=Object.fromEntries(s.docs.map(d=>[d.data().id,d.data()]));pinta()},no),db.collection('propios').where('f','==',f).onSnapshot(s=>{MIOS=s.docs.map(d=>({...d.data(),id:d.id}));pinta()},no)]};
 const dias=()=>{const x=[...new Set([...(IX.dias||[]),...(RED?[hoyL()]:[])])].sort().reverse();$('dia').innerHTML=x.map(f=>`<option value="${esc(f)}">${esc(fecha(f))}</option>`).join('');return x};
 $('dia').addEventListener('change',async e=>{if(SEL)location.hash=TAB;await carga(e.target.value);ruta()});
@@ -912,10 +915,10 @@ $('ed-si').onclick=()=>{ls('mc.18','1');$('edad').close()};$('ed-n').onclick=()=
 let pr=null;const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!dentro;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e});addEventListener('appinstalled',()=>{$('inst').hidden=true});
 $('inst').onclick=async()=>{if(!pr){location.href='descargar/';return}const p=pr;pr=null;p.prompt();if((await p.userChoice).outcome=='accepted')$('inst').hidden=true};
-// se pone al día sola: al volver a la app, o si queda abierta sin tocarla, mira si hay versión o datos nuevos y recarga
-const trae=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()),huella=async()=>{const [h,d]=await Promise.all([trae('index.html'),trae('datos/indice.json')]);return [/ data-app="(\w+)"/.exec(h)?.[1],JSON.parse(d).act].join()};
+// se pone al día sola: al volver a la app, o si queda abierta sin tocarla, mira si hay versión nueva de la app y recarga. Los picks se cambian solos, sin recargar
+const trae=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()),huella=async()=>/ data-app="(\w+)"/.exec(await trae('index.html'))?.[1]||'';
 const mia=document.documentElement.dataset.app;let base=null,toque=Date.now(),fuera=0,mira=false;
-const revisa=async()=>{if(mira||!navigator.onLine)return;mira=true;try{const n=await huella(),v=n.split(',')[0];base??=mia+','+n.split(',')[1];let ya='';try{ya=sessionStorage.getItem('mc.v')}catch(e){}if(n!=base&&ya!=n&&!document.querySelector('dialog[open]')){try{sessionStorage.setItem('mc.v',n);location.reload()}catch(e){base=n}}}catch(e){}finally{mira=false}};
+const revisa=async()=>{if(mira||!navigator.onLine)return;mira=true;try{const n=await huella();if(!n)throw 0;base??=mia;let ya='';try{ya=sessionStorage.getItem('mc.v')}catch(e){}if(n!=base&&ya!=n&&!document.querySelector('dialog[open]')){try{sessionStorage.setItem('mc.v',n);location.reload()}catch(e){base=n}}}catch(e){}finally{mira=false}};
 revisa();for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,()=>{toque=Date.now()},{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)fuera=Date.now();else if(Date.now()-fuera>3e4)revisa()});addEventListener('pageshow',e=>{if(e.persisted)revisa()});
 setInterval(()=>{if(!document.hidden&&Date.now()-toque>9e4)revisa()},3e5);

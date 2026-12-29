@@ -7,10 +7,10 @@ $('ed-si').onclick=()=>{ls('mc.18','1');$('edad').close()};$('ed-n').onclick=()=
 let pr=null;const dentro=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!dentro;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pr=e});addEventListener('appinstalled',()=>{$('inst').hidden=true});
 $('inst').onclick=async()=>{if(!pr){location.href='descargar/';return}const p=pr;pr=null;p.prompt();if((await p.userChoice).outcome=='accepted')$('inst').hidden=true};
-// se pone al día sola: al volver a la app, o si queda abierta sin tocarla, mira si hay versión o datos nuevos y recarga
-const trae=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()),huella=async()=>{const [h,d]=await Promise.all([trae('index.html'),trae('datos/indice.json')]);return [/ data-app="(\w+)"/.exec(h)?.[1],JSON.parse(d).act].join()};
+// se pone al día sola: al volver a la app, o si queda abierta sin tocarla, mira si hay versión nueva de la app y recarga. Los picks se cambian solos, sin recargar
+const trae=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()),huella=async()=>/ data-app="(\w+)"/.exec(await trae('index.html'))?.[1]||'';
 const mia=document.documentElement.dataset.app;let base=null,toque=Date.now(),fuera=0,mira=false;
-const revisa=async()=>{if(mira||!navigator.onLine)return;mira=true;try{const n=await huella(),v=n.split(',')[0];base??=mia+','+n.split(',')[1];let ya='';try{ya=sessionStorage.getItem('mc.v')}catch(e){}if(n!=base&&ya!=n&&!document.querySelector('dialog[open]')){try{sessionStorage.setItem('mc.v',n);location.reload()}catch(e){base=n}}}catch(e){}finally{mira=false}};
+const revisa=async()=>{if(mira||!navigator.onLine)return;mira=true;try{const n=await huella();if(!n)throw 0;base??=mia;let ya='';try{ya=sessionStorage.getItem('mc.v')}catch(e){}if(n!=base&&ya!=n&&!document.querySelector('dialog[open]')){try{sessionStorage.setItem('mc.v',n);location.reload()}catch(e){base=n}}}catch(e){}finally{mira=false}};
 revisa();for(const e of ['pointerdown','keydown','scroll'])addEventListener(e,()=>{toque=Date.now()},{passive:true,capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)fuera=Date.now();else if(Date.now()-fuera>3e4)revisa()});addEventListener('pageshow',e=>{if(e.persisted)revisa()});
 setInterval(()=>{if(!document.hidden&&Date.now()-toque>9e4)revisa()},3e5);
