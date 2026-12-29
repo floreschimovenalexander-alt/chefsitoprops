@@ -9,6 +9,7 @@ if(b=q('[data-ps]')){const v=b.dataset.ps;if(TAB!=v)location.hash=v;return}
 if(b=q('[data-abr]')){ABR=b.dataset.abr;return}
 if(b=q('[data-bo]')){ABR=ABR==b.dataset.bo?'':b.dataset.bo;pintaP();$('filas').querySelector(`[data-bo="${b.dataset.bo}"]`)?.focus({preventScroll:true});return}
 if(b=q('[data-pl]')){const g=b.dataset.pl;PLG[g]=b.getAttribute('aria-expanded')=='true';pintaP();$('filas').querySelector(`[data-pl="${g}"]`)?.focus({preventScroll:true});return}
+if(b=q('[data-ma]')){MA=b.dataset.ma;pintaP();$('merc').querySelector('.on')?.focus({preventScroll:true});return}
 if(b=q('[data-mo]')){MO=b.dataset.mo;pintaP();const o=$('merc').querySelector('.on');o.scrollIntoView({inline:'center',block:'nearest'});o.focus({preventScroll:true});return}
 if(q('[data-arm]')){ARM=true;MK='*';if(TAB=='picks')pintaP();else location.hash='picks';scrollTo(0,0);return}
 if(q('[data-noarm]')){ARM=false;pintaP();return}

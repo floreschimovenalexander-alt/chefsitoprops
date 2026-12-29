@@ -157,7 +157,7 @@ nav{position:static;display:flex;border:0;padding:0;margin:0 auto 0 26px;gap:2px
 
 /* inicio: mejores, combinadas y otros */
 .seg3{position:relative;margin:8px 0 10px;border-radius:13px}
-.seg3::before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc((100% - 12px)/3);border-radius:10px;background:var(--th);box-shadow:0 1px 3px #0003;transform:translateX(calc(var(--i,0)*(100% + 3px)));transition:transform .24s cubic-bezier(.3,.8,.3,1)}
+.seg3::before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc((100% - 15px)/4);border-radius:10px;background:var(--th);box-shadow:0 1px 3px #0003;transform:translateX(calc(var(--i,0)*(100% + 3px)));transition:transform .24s cubic-bezier(.3,.8,.3,1)}
 .seg3 button{position:relative;min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.seg3 svg{width:17px;height:17px;flex:none}.seg3 .on svg{color:var(--ac)}.seg3 button.on{background:none;box-shadow:none}
 #filas.ent{animation:ent .2s ease-out}@keyframes ent{from{opacity:.25}to{opacity:1}}
 .sk{height:132px;border-radius:16px;margin-top:12px;background:linear-gradient(100deg,var(--s1) 40%,var(--s2) 50%,var(--s1) 60%) 0/220% 100%;animation:sk 1.3s linear infinite}.sk.al{height:210px}@keyframes sk{to{background-position:-220% 0}}
@@ -271,3 +271,25 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 .ini .pistb .bx,.ini .bgx i,.ini .dx i{animation:crx .7s cubic-bezier(.2,.75,.25,1) backwards;transform-origin:left}.ini .dx.l i{transform-origin:right}@keyframes crx{from{transform:scaleX(0)}}
 .ini .his1 .bx,.ini .dg i{animation:cry .6s cubic-bezier(.2,.75,.25,1) backwards;transform-origin:bottom}@keyframes cry{from{transform:scaleY(0)}}
 @media(min-width:1040px){.dc{width:260px}.cb3 h3{font-size:19px}.cinta{padding-inline:20px}.pjs{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.her .arco{max-width:380px}.fila .cp:nth-child(2){display:inline}.nb{gap:5px}#h-jug .card{max-width:640px}}
+
+/* fotos de jugadores y logos de equipos (ESPN) con respaldo a camiseta/escudo */
+.esc-w{position:relative;display:inline-grid;place-items:center;flex:none}
+.esc-w>svg{width:100%;height:100%;display:block}
+.esc-w>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.esc-w.con-f>svg{display:none}.esc-w.con-f>img{opacity:1}
+.ca.es .esc-w{width:38px!important;height:38px!important}
+.es2 .esc-w+.esc-w{margin-left:-6px}
+.al2 .esc-w{margin-bottom:5px}
+.pjt .esc-w>img,.jh .esc-w>img,.dc .esc-w>img{filter:drop-shadow(0 1px 3px #0006)}
+.cam-w{position:relative;display:block;width:100%;height:100%;flex:none}
+.cam-w>svg{width:100%;height:100%;display:block}
+.cam-w>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0;pointer-events:none}
+.cam-w.con-f>svg{display:none}.cam-w.con-f>img{opacity:1}
+.dc .art.con-f{width:152px;height:112px;right:-16px;top:24px}
+.dc .art.con-f>img{object-fit:contain;object-position:center bottom}
+.fh .id .art.con-f{width:78px;height:78px;border-radius:16px;overflow:hidden;background:#00000038;border:1.5px solid #ffffff2e}
+.pzc.con-f{width:38px;height:38px;border-radius:50%;overflow:hidden;background:color-mix(in oklab,var(--a) 40%,var(--s1));border:2px solid var(--a)}
+
+/* cuatro partes en el inicio */
+.seg3 button{font-size:13px;padding:5px 1px;gap:5px}@media(max-width:560px){.seg3 svg{display:none}}@media(max-width:374px){.seg3 button{font-size:11.5px;letter-spacing:-.01em}}@media(min-width:1040px){.seg3{max-width:560px}.seg3 button{font-size:14px}}
+.cb3 a.tod{text-decoration:none;display:inline-flex;align-items:center;background:var(--s2);color:var(--ink);border-radius:11px;padding:8px 13px;white-space:nowrap}
