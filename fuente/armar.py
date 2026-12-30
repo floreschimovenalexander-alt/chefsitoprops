@@ -6,7 +6,7 @@ def lee(f):
     with open(os.path.join(AQUI,*f.split('/')),encoding='utf-8') as x:return x.read()
 M=lee('marca.svg.txt').strip()
 css=lee('v6.css')
-js='\n'.join(lee('v6/'+f).rstrip('\n') for f in ('1datos.js','2picks.js','2graficos.js','2combi.js','3ficha.js','5explorar.js','4vivo-datos.js','5resultados.js','6guardar.js','7eventos.js','8rutas.js'))
+js='\n'.join(lee('v6/'+f).rstrip('\n') for f in ('1datos.js','2picks.js','2graficos.js','2combi.js','2lineas.js','3ficha.js','5explorar.js','4vivo-datos.js','5resultados.js','6guardar.js','7eventos.js','8rutas.js'))
 gorro='<path d="M178 262'+M.split('<path d="M178 262')[1].replace('#0f1a24','#2a1406').replace('#f3f5f6','#fff').replace('stroke-width="14"','stroke-width="13"')
 marca='<rect width="512" height="512" rx="116" fill="#ff8d45"/><g fill="none" stroke="#2a1406" stroke-opacity=".8" stroke-width="15"><path d="M256 0V512M0 300H512M74 15C192 135 192 395 74 497M438 15C320 135 320 395 438 497"/></g><g transform="translate(256 250) scale(1.42) translate(-256 -161)">'+gorro+'</g>'
 s=f'''<!DOCTYPE html>
