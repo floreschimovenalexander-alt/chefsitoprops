@@ -65,6 +65,9 @@ MC.casa=(cu,ot,s=1,ex=0)=>ot?sgm((ex?1.19:1.07)*lgt(lmt((1/cu)/(1/cu+1/ot)))+(ex
 // la casa pesa 80 y nosotros 20: con esas líneas, darle más peso a nuestro cálculo empeoraba el porcentaje en las tres noches juntas
 MC.une=(p,h)=>sgm(.2*lgt(lmt(p))+.8*lgt(lmt(h)));
 // los otros mercados de la casa: robos, tapones, pérdidas, faltas, tiros. r = fila cruda del partido
+// cuando cambia un quinteto y la cuota leída ya es vieja: cuánto se movería la casa (en logit) si la media pasa de m0 a m1, y su cuota nueva
+MC.mueve=(m1,m0,y)=>{if(!(m1>0)||!(m0>0)||Math.abs(Math.log(m1/m0))<.04)return 0;return Math.max(-1.5,Math.min(1.5,lgt(lmt(nbx(m1,y,12)))-lgt(lmt(nbx(m0,y,12)))))};
+MC.corre=(p,d)=>d?sgm(lgt(lmt(p))+d):p;MC.cuM=(c,d)=>c&&d?Math.max(1.01,+(1/1.07/MC.corre(1/c/1.07,d)).toFixed(2)):c;
 const yy=(r,a)=>a.reduce((t,i)=>t+r[i],0);
 MC.X={s:r=>r[7],bl:r=>r[8],to:r=>r[9],pf:r=>r[10],fga:r=>r[11],tl:r=>r[12],fta:r=>r[13],R1:r=>r[15],A1:r=>r[16],fg:r=>yy(r,[19,21,23,25,27]),d:r=>yy(r,[19,21,23]),t3a:r=>yy(r,[24,26]),t2a:r=>yy(r,[18,20,22]),sb:r=>r[7]+r[8]};
 // [vida media, peso del rival, dispersión, tres pesos de la última capa]: medido con 4 144 jugador-partido

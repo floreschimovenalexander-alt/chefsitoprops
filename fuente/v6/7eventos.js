@@ -12,7 +12,7 @@ if(b=q('[data-pl]')){const g=b.dataset.pl;PLG[g]=b.getAttribute('aria-expanded')
 if(b=q('[data-lg]')){LG=b.dataset.lg;pintaP();return}
 if(b=q('[data-lc]')){LC=b.dataset.lc;LP='';pintaP();return}
 if(b=q('[data-lm]')){if(LC=='j')LM=b.dataset.lm;else LP=b.dataset.lm;pintaP();return}
-if(b=q('[data-lx]')){LFX=b.dataset.lx;pintaP();return}
+if(b=q('[data-lx]')){if(b.dataset.lx=='ok')LOK=!LOK;else LFX=b.dataset.lx;pintaP();return}
 if(b=q('[data-ma]')){MA=b.dataset.ma;pintaP();$('merc').querySelector('.on')?.focus({preventScroll:true});return}
 if(b=q('[data-mo]')){MO=b.dataset.mo;pintaP();const o=$('merc').querySelector('.on');o.scrollIntoView({inline:'center',block:'nearest'});o.focus({preventScroll:true});return}
 if(q('[data-arm]')){ARM=true;MK='*';if(TAB=='picks')pintaP();else location.hash='picks';scrollTo(0,0);return}

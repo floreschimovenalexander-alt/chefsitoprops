@@ -315,3 +315,4 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 .blt{margin:0;padding:10px 16px 4px;font-size:12.5px;color:var(--sf);border-top:1px solid var(--ln)}
 .lds button>span>small{display:block;margin-top:4px;font-size:12.5px;font-weight:500;color:var(--sf);font-variant-numeric:tabular-nums}.lds button>span>small b{font-size:12.5px;color:var(--ac);text-align:left}
 .lds .lh small{display:block;font-size:11.5px;font-weight:500;color:var(--sf);line-height:1.1}.lds .lh.ok{color:var(--ok)}.lds .lh.no{color:var(--no)}
+.tcu>div{grid-template-columns:104px minmax(0,1fr) 44px 58px!important}.tcu small{text-align:right;white-space:nowrap}.lfx .sal.on{background:color-mix(in oklab,var(--ok) 26%,var(--s1))}
