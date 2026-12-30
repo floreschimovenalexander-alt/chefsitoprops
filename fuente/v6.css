@@ -157,7 +157,7 @@ nav{position:static;display:flex;border:0;padding:0;margin:0 auto 0 26px;gap:2px
 
 /* inicio: mejores, combinadas y otros */
 .seg3{position:relative;margin:8px 0 10px;border-radius:13px}
-.seg3::before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc((100% - 18px)/5);border-radius:10px;background:var(--th);box-shadow:0 1px 3px #0003;transform:translateX(calc(var(--i,0)*(100% + 3px)));transition:transform .24s cubic-bezier(.3,.8,.3,1)}
+.seg3::before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc((100% - 21px)/6);border-radius:10px;background:var(--th);box-shadow:0 1px 3px #0003;transform:translateX(calc(var(--i,0)*(100% + 3px)));transition:transform .24s cubic-bezier(.3,.8,.3,1)}
 .seg3 button{position:relative;min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.seg3 svg{width:17px;height:17px;flex:none}.seg3 .on svg{color:var(--ac)}.seg3 button.on{background:none;box-shadow:none}
 #filas.ent{animation:ent .2s ease-out}@keyframes ent{from{opacity:.25}to{opacity:1}}
 .sk{height:132px;border-radius:16px;margin-top:12px;background:linear-gradient(100deg,var(--s1) 40%,var(--s2) 50%,var(--s1) 60%) 0/220% 100%;animation:sk 1.3s linear infinite}.sk.al{height:210px}@keyframes sk{to{background-position:-220% 0}}
@@ -316,3 +316,7 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 .lds button>span>small{display:block;margin-top:4px;font-size:12.5px;font-weight:500;color:var(--sf);font-variant-numeric:tabular-nums}.lds button>span>small b{font-size:12.5px;color:var(--ac);text-align:left}
 .lds .lh small{display:block;font-size:11.5px;font-weight:500;color:var(--sf);line-height:1.1}.lds .lh.ok{color:var(--ok)}.lds .lh.no{color:var(--no)}
 .tcu>div{grid-template-columns:104px minmax(0,1fr) 44px 58px!important}.tcu small{text-align:right;white-space:nowrap}.lfx .sal.on{background:color-mix(in oklab,var(--ok) 26%,var(--s1))}
+/* seis pestañas: dos filas de tres en celular */
+@media(max-width:559px){#p-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}#p-sub::before{display:none}#p-sub button{flex-direction:row;gap:6px;min-height:42px;font-size:13px;border-radius:10px}#p-sub button.on{background:var(--th);box-shadow:0 1px 3px #0003}#p-sub svg{display:block;width:17px;height:17px}}
+@media(max-width:374px){#p-sub button{font-size:12px;gap:4px}#p-sub svg{width:15px;height:15px}}
+@media(min-width:1040px){.seg3{max-width:700px}}

@@ -1,6 +1,6 @@
 
 // ================= Combinadas, otros picks y la que arma cada uno
-const enP=()=>['picks','combinadas','otros','altas','todas'].includes(TAB);
+const enP=()=>['picks','combinadas','otros','altas','elegir','todas'].includes(TAB);
 const otros=()=>DIA.picks.filter(p=>p.li=='otro'),altas=()=>DIA.picks.filter(p=>p.li=='alta');
 let ARM=false,ABR='blo',PLG={},MO='*',mesaN=0;
 const flecha='<svg class="i fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>',equis='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',subir='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M5 13v6.500h14V13"/></svg>';

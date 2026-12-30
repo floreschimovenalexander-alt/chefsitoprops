@@ -34,10 +34,17 @@ const verdL=S=>{const f=Object.entries(S.B).filter(x=>x[1][1]>=30);return f.leng
 const TRM=['menos de 1.20','1.20 a 1.39','1.40 a 1.59','1.60 a 1.79','1.80 a 2.09','2.10 a 2.59','2.60 a 3.49','3.50 a 4.99','5 a 7.99','8 o más'];
 const acumL=()=>{if(LIN.acum===undefined){trae('lineas').then(d=>{LIN.acum=d||null;if(TAB=='todas')pintaP()});return ''}const n=Object.values(LIN.acum?.n||{});if(!n.length)return '';const B=TRM.map((_,i)=>n.reduce((a,x)=>a.map((v,j)=>v+x.b[i][j]),[0,0,0])),t=B.reduce((s,x)=>s+x[0],0);return `<section class="card"><h3>¿Qué cuotas salen de verdad?</h3><p class="no1">${mil(t)} líneas de ${n.length} noches. La barra es cuántas salen de cada 100; a la derecha, lo que vuelve si pones S/10 en cada una.</p><div class="tps fijo tcu">${B.map(([a,b,c],i)=>a?`<div><span>${TRM[i]}</span><span class="pistb"><i class="bx" style="width:${pct(b,a)}%"></i></span><b class="nu">${pct(b,a)}%</b><small>S/${(10*c/a).toFixed(2)}</small></div>`:'').join('')}</div><p class="soft nt">Mientras más paga una línea, más se queda la casa. Las de cuota 5 o más son las que peor devuelven.</p></section>`};
 const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
-const pTodas=()=>{const D=LIN[F0],o=exts(),a=o.filter(p=>bajaDe(p)!='out');pideL();chips([],'','data-x');
+// Para elegir: lo que dan otros analistas (pasado por nuestro cálculo) y lo que podría ponerse
+const tips=()=>DIA.picks.filter(p=>p.li=='tip');
+const pElegir=()=>{const t=tips(),x=exts(),v=[...t,...x].filter(p=>bajaDe(p)!='out'),e=v.map(estado),n=k=>e.filter(z=>z==k).length,ok=n('ok'),no=n('no'),su=a=>{const f=a.filter(p=>bajaDe(p)!='out').map(estado),o=f.filter(z=>z=='ok').length,m=f.filter(z=>z=='no').length;return o+m?`Van ${o} de ${o+m}. `:''},H=IX.noches.filter(z=>/suenan/i.test(z[1])),h=H.reduce((a,z)=>[a[0]+z[2],a[1]+z[3]],[0,0]);chips([],'','data-x');
+$('frase').textContent=!v.length?'':ok+no?`${cpl(ok)}, ${fal(no)}${v.length-ok-no?` y ${v.length-ok-no} por definir`:''}.`:'Fuera de la lista principal, para que escojas tú.';
+$('h-picks').innerHTML=!v.length||ARM?'':expl('elegir');
+if(!v.length)return `<div class="vacio"><h3>${F0==hoyL()?'Todavía no hay':'Ese día no hubo'}</h3><p>Aparecen durante el día, cuando se leen las líneas.</p></div>`;
+const ps=DIA.partidos.map(g=>{const y=x.filter(p=>p.g==g.g);return y.length?caja(g,y):''}).join('');
+return (t.length?cab3('Los que suenan',su(t)+'Los dan otros analistas y pasan nuestro cálculo.'+(h[1]&&F0==hoyL()?` Antes: ${h[0]} de ${h[1]}.`:''))+gr(orden(t),'g'):'')+(ps?cab3('Podrían ponerse',su(x)+'Lo mejor de todas las líneas, en jugadores que no salen en las otras listas.')+ps:'')};
+const pTodas=()=>{const D=LIN[F0];pideL();chips([],'','data-x');
 if(!D){$('h-picks').innerHTML='';$('frase').textContent=D===null?'':'Cargando las líneas…';return D===null?`<div class="vacio"><h3>${F0==hoyL()?'Todavía no se leen':'Ese día no se guardaron'}</h3><p>${F0==hoyL()?'Las líneas de hoy se cargan antes de los partidos.':'Se guardan completas desde el 27 de diciembre.'}</p></div>`:'<div class="sk al"></div><div class="sk al"></div>'}
-const S=sumaL(D),e=a.map(estado),ok=e.filter(x=>x=='ok').length,no=e.filter(x=>x=='no').length,f=ok+no;
+const S=sumaL(D);
 $('frase').textContent=S.n?`Todo lo que abrió la casa esa noche: ${mil(S.t)} líneas. Mira cuáles salieron.`:`Todo lo que abrió la casa${D.h?', leído a las '+D.h:''}. Elige un partido y mira cada línea.`;
-$('h-picks').innerHTML=ARM?'':`<section class="card oh"><div class="oh1"><div><b class="nu">${mil(S.t)}</b>líneas</div>${S.n||a.length?`<div><b class="nu">${S.n?mil(S.o):Object.keys(D.g).length}</b>${S.n?'salieron':'partidos'}</div>`:''}<div><b class="nu">${a.length?f?ok+' de '+a.length:a.length:Object.keys(D.g).length}</b>${a.length?f?'cumplidos abajo':'podrían ponerse':'partidos'}</div></div></section>`+expl('todas');
-const ps=DIA.partidos.map(g=>{const y=o.filter(p=>p.g==g.g);return y.length?caja(g,y):''}).join('');
-return (ps?cab3('Podrían ponerse','Los mejores de todas esas líneas, de jugadores que no salen en las otras listas.')+ps:'')+(ARM?'':exploL(D)+verdL(S)+acumL())};
+$('h-picks').innerHTML=ARM?'':`<section class="card oh"><div class="oh1"><div><b class="nu">${mil(S.t)}</b>líneas</div>${S.n?`<div><b class="nu">${mil(S.o)}</b>salieron</div>`:''}<div><b class="nu">${Object.keys(D.g).length}</b>partidos</div></div></section>`+expl('todas');
+return ARM?'':exploL(D)+verdL(S)+acumL()};
