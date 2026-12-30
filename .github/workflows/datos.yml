@@ -40,4 +40,4 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           H=$(TZ=America/Lima date +%H%M)
-          if [ "$H" -ge 1600 ] && [ "$H" -le 2230 ]; then gh workflow run vigia.yml -R "$GITHUB_REPOSITORY" --ref main; fi
+          if [ "$H" -ge 1000 ] && [ "$H" -le 2230 ]; then gh workflow run vigia.yml -R "$GITHUB_REPOSITORY" --ref main; fi
