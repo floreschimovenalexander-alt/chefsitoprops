@@ -10,7 +10,7 @@ concurrency: {group: datos, cancel-in-progress: false}
 jobs:
   datos:
     runs-on: ubuntu-latest
-    environment: {name: github-pages, url: '${{ steps.sitio.outputs.page_url }}'}
+    environment: {name: github-pages, url: '${{ steps.sitio.outputs.page_url || steps.sitio2.outputs.page_url }}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,7 +31,14 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: _sitio}
+      # si GitHub tropieza al publicar, se espera y se intenta otra vez (falló una vez el 30-dic)
       - id: sitio
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.sitio.outcome == 'failure'
+        run: sleep 25
+      - id: sitio2
+        if: steps.sitio.outcome == 'failure'
         uses: actions/deploy-pages@v4
       # por la tarde deja andando el vigía que repite esto cada 10 minutos hasta el último partido
       - name: Encender el vigía
