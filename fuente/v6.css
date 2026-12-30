@@ -317,6 +317,6 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 .lds .lh small{display:block;font-size:11.5px;font-weight:500;color:var(--sf);line-height:1.1}.lds .lh.ok{color:var(--ok)}.lds .lh.no{color:var(--no)}
 .tcu>div{grid-template-columns:104px minmax(0,1fr) 44px 58px!important}.tcu small{text-align:right;white-space:nowrap}.lfx .sal.on{background:color-mix(in oklab,var(--ok) 26%,var(--s1))}
 /* seis pestañas: dos filas de tres en celular */
-@media(max-width:559px){#p-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}#p-sub::before{display:none}#p-sub button{flex-direction:row;gap:6px;min-height:42px;font-size:13px;border-radius:10px}#p-sub button.on{background:var(--th);box-shadow:0 1px 3px #0003}#p-sub svg{display:block;width:17px;height:17px}}
+@media(max-width:559px){#p-sub{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}#p-sub::before{display:none}#p-sub button{flex-direction:row;gap:6px;min-height:42px;font-size:13px;border-radius:10px}#p-sub button.on{background:var(--th);box-shadow:0 1px 3px #0003}#p-sub svg{display:block;width:17px;height:17px}}
 @media(max-width:374px){#p-sub button{font-size:12px;gap:4px}#p-sub svg{width:15px;height:15px}}
 @media(min-width:1040px){.seg3{max-width:700px}}
