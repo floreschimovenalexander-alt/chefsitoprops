@@ -313,3 +313,5 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 /* parlay por bloques */
 .blq{border-top:1px solid var(--ln)}.blq:first-child{border-top:0}.blh{display:flex;align-items:center;gap:9px;padding:10px 16px 3px;font-size:13.5px}.blh b{font-weight:700;min-width:0}.blh small{color:var(--sf);font-size:12.5px}.blh>.nu{margin-left:auto;font-size:17px;font-weight:750}.blq .fila{border-top:0}.blq.ok .blh>.nu{color:var(--ok)}.blq.no .blh>.nu{color:var(--no)}
 .blt{margin:0;padding:10px 16px 4px;font-size:12.5px;color:var(--sf);border-top:1px solid var(--ln)}
+.lds button>span>small{display:block;margin-top:4px;font-size:12.5px;font-weight:500;color:var(--sf);font-variant-numeric:tabular-nums}.lds button>span>small b{font-size:12.5px;color:var(--ac);text-align:left}
+.lds .lh small{display:block;font-size:11.5px;font-weight:500;color:var(--sf);line-height:1.1}.lds .lh.ok{color:var(--ok)}.lds .lh.no{color:var(--no)}
