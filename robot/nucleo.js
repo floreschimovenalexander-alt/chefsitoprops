@@ -113,7 +113,10 @@ c.sort((a,b)=>b.p-a.p);const o=[],j=new Set(),m={};for(const z of c){const f=z.k
 // entre todas las que llegan a la cuota pedida se queda la más probable. usa = picks ya puestos en otra
 MC.cuo=p=>Math.max(1.02,1.108*(p/100)**-.602);MC.cuP=p=>p.cu||+(MC.cuo(p.p)*(p.k=='TP'?.92:1)).toFixed(2);
 // probabilidad de que salgan todos: se multiplican y se quita 3% por pata, porque al escoger las mejores el cálculo peca de optimista (83 combinadas: decía 31, 57 y 13; salió 25, 58 y 13)
-MC.junta=a=>Math.round(100*a.reduce((s,p)=>s*p.p/100*.97,1));
+// dos líneas del mismo jugador no van por su cuenta: cuánto se mueven juntas (x100), medido con 2 965 noches de titulares. Con una de Más y otra de Menos, al revés
+MC.JU={'P|R':15,'P|A':8,'P|t':37,'P|RA':16,'P|PRA':62,'P|PR':67,'P|PA':68,'R|A':10,'R|RA':57,'R|PRA':35,'R|PR':35,'R|PA':14,'A|RA':43,'A|PRA':22,'A|PR':9,'A|PA':21,'t|PRA':32,'t|PR':35,'t|PA':33,'RA|PRA':41,'RA|PR':32,'RA|PA':24,'PRA|PR':71,'PRA|PA':65,'PR|PA':62};
+MC.par=(a,b)=>{if(MC.nz(a.n)!=MC.nz(b.n)||!a.p||!b.p)return 1;const f=(MC.JU[a.k+'|'+b.k]||MC.JU[b.k+'|'+a.k]||0)/100*(!a.u==!b.u?1:-1),p=a.p/100,q=b.p/100;return Math.max(.02,Math.min(p,q,p*q+f*Math.sqrt(p*(1-p)*q*(1-q))))/(p*q)};
+MC.junta=a=>Math.round(100*Math.min(...a.map(p=>p.p/100),a.reduce((s,p,i)=>s*p.p/100*.97*a.slice(0,i).reduce((z,q)=>z*MC.par(q,p),1),1)));
 const FAM={P:'P',PR:'P',PA:'P',PRA:'P'};
 MC.arma=(ps,{meta,min,max,piso,fam=3,usa=new Set()})=>{const G={};for(const p of ps)if(p.p>=piso&&!usa.has(p.id)&&!['TP','WIN'].includes(p.k))(G[p.g]??=[]).push({p,a:Math.log(p.p/100),c:Math.log(MC.cuP(p))});const lm=Math.log(meta);let B=[{a:0,c:0,s:[]}];for(const g in G){const X=G[g].filter(z=>z.c>.03).sort((x,y)=>y.a/y.c-x.a/x.c).slice(0,14),N=[...B];for(const b of B){if(b.s.length>=max)continue;for(const z of X)if(b.s.filter(q=>q.k==z.p.k).length<2)N.push({a:b.a+z.a,c:b.c+z.c,s:[...b.s,z.p]})}const C=new Map();for(const b of N){const k=Math.min(Math.floor(b.c/.04),Math.floor(lm/.04)+3)+'_'+b.s.length;C.has(k)?C.get(k).push(b):C.set(k,[b])}B=[...C.values()].flatMap(v=>v.sort((x,y)=>y.a-x.a).slice(0,14))}
 const ok=n=>B.filter(b=>b.c>=lm&&b.s.length>=min&&new Set(b.s.map(q=>FAM[q.k]||q.k)).size>=n).sort((x,y)=>y.a-x.a)[0];const b=ok(fam)||ok(2);return b?{j:b.s.map(q=>q.id),cu:+Math.exp(b.c).toFixed(2),p:MC.junta(b.s)}:null};
