@@ -83,7 +83,8 @@ MC.prX=(ix,x,k,y)=>{const [,,r,a,b,c]=WX[k],f=MC.X[k],p0=lmt(nbx(MC.mediaX(ix,x,
 MC.val=(k,z)=>F[k]?F[k](z):MC.X[k](z.x);MC.pr=(ix,x,k,y)=>F[k]?x.pr(k,y):MC.prX(ix,x,k,y);
 // picks automáticos: titulares fijos, línea cerca de la media, un pick por jugador y dos por mercado
 MC.DM={P:5,R:2.5,A:2.5,t:9,RA:3,PRA:7};
-MC.cand=(r,LN)=>{const c=[],EN=LN&&Object.fromEntries(Object.entries(LN).map(([n,v])=>[MC.nz(n),v]));for(const x of r){if(!x.isT||x.low>=3||x.gap>0||x.min<22||x.g.length<10||x.duda)continue;for(const k of MC.KR){const V=F[k],te=y=>x.g.filter(z=>V(z)>=y).length/x.g.length,u=y=>x.g.slice(-10).filter(z=>V(z)>=y).length;let b=null;if(EN){for(const [y,cu] of EN[MC.nz(x.n)]?.[k]||[]){const p0=x.pr(k,y);if(p0<.62||te(y)<.68||u(y)<6)break;if(cu<1.08)continue;const p=MC.unx(x,k,p0,MC.casa(cu));if(p>=.7)b={x,k,y,p,cu}}if(b&&b.p<=.92)c.push(b);continue}for(let y=Math.max({P:8,R:3,A:2,t:1,RA:5,PRA:14}[k],Math.ceil(x.m[k]-MC.DM[k]));y<=x.m[k];y++){const p=x.pr(k,y);if(p<.7||te(y)<.7||u(y)<6)break;b={x,k,y,p}}if(b&&b.p<=.92)c.push(b)}}return c.sort((a,b)=>b.p-a.p)};
+// fijo = lo que ya estaba publicado hoy (jugador+mercado → línea): con 3 puntos o menos de diferencia se queda, para que la lista no baile sin motivo
+MC.cand=(r,LN,fijo)=>{const fy=(x,k)=>fijo?.get(MC.nz(x.n)+k),c=[],EN=LN&&Object.fromEntries(Object.entries(LN).map(([n,v])=>[MC.nz(n),v]));for(const x of r){if(!x.isT||x.low>=3||x.gap>0||x.min<22||x.g.length<10||x.duda)continue;for(const k of MC.KR){const V=F[k],te=y=>x.g.filter(z=>V(z)>=y).length/x.g.length,u=y=>x.g.slice(-10).filter(z=>V(z)>=y).length;let b=null;if(EN){for(const [y,cu] of EN[MC.nz(x.n)]?.[k]||[]){const p0=x.pr(k,y);if(p0<.62||te(y)<.68||u(y)<6)break;if(cu<1.08)continue;const p=MC.unx(x,k,p0,MC.casa(cu));if(p>=.7){b={x,k,y,p,cu};if(y==fy(x,k))break}}if(b&&b.p<=.92)c.push(b);continue}for(let y=Math.max({P:8,R:3,A:2,t:1,RA:5,PRA:14}[k],Math.ceil(x.m[k]-MC.DM[k]));y<=x.m[k];y++){const p=x.pr(k,y);if(p<.7||te(y)<.7||u(y)<6)break;b={x,k,y,p}}if(b&&b.p<=.92)c.push(b)}}const o=z=>z.p+(fy(z.x,z.k)==z.y?.03:0);return c.sort((a,b)=>o(b)-o(a))};
 const toma=(c,N,pj,pm)=>{const o=[],j={},m={};for(const z of c){if((j[z.x.id]||0)>=pj||(m[z.k]||0)>=pm)continue;j[z.x.id]=(j[z.x.id]||0)+1;m[z.k]=(m[z.k]||0)+1;o.push(z);if(o.length>=N)break}return o};
 // otros picks: la línea más alta que todavía sale más de la mitad de las veces, cerca de su media (895 en la temporada: 61%)
 // si la racha pasa al año por más de 10 puntos se baja un poco (medido: de 66.8 a 67.4, mejor en las dos mitades; en las otras listas no ayuda)
@@ -111,10 +112,10 @@ c.sort((a,b)=>b.v-a.v||b.te-a.te);const o=[],j=new Set(),n={};let me=0;for(const
 // ya = nombres que ya tienen pick; hasta 6 por partido, uno por jugador y dos por mercado
 const BASE={P:'P',R:'R',A:'A',t:'P',RA:'RA',PRA:'PRA',PR:'PR',PA:'PA',s:'s',bl:'b',sb:'sb',to:'o',pf:'f',d:'P',fg:'P',tl:'P',fga:'P',t2a:'P',t3a:'P',fta:'P',PB:'Pb',PRB:'PRb',P1:'P',A1:'A',R1:'R'},choca=(a,b)=>[...(BASE[a]||a)].some(c=>(BASE[b]||b).includes(c));
 // v9.7: ordenadas por lo que valen (porcentaje x cuota), de 68 o más, y el jugador puede estar en otra lista si es otro mercado
-MC.extra=(ix,r,BM={},LN={},ya=[],{min=.68,tope=8,valor=1,por=2}={})=>{const YA={};for(const p of ya)(YA[MC.nz(p.n)]??=[]).push(p.k);const en=o=>Object.fromEntries(Object.entries(o||{}).map(([n,v])=>[MC.nz(n),v])),B=en(BM),E=en(LN),c=[];
+MC.extra=(ix,r,BM={},LN={},ya=[],{min=.68,tope=8,valor=1,por=2,fijo}={})=>{const YA={};for(const p of ya)(YA[MC.nz(p.n)]??=[]).push(p.k);const en=o=>Object.fromEntries(Object.entries(o||{}).map(([n,v])=>[MC.nz(n),v])),B=en(BM),E=en(LN),c=[];
 for(const x of r){const n=MC.nz(x.n);if(x.duda||x.gap>0||x.min<20||x.g.length<12||x.low>=4)continue;const L=[];for(const k in B[n]||{}){if(!(F[k]||MC.X[k])||k=='R1'||k=='A1')continue;const [l,a,b]=B[n][k],y=Math.ceil(l+.01);if(a&&b)L.push([k,y,1,a,b],[k,y,-1,b,a])}for(const k in E[n]||{})if(F[k]||MC.X[k])for(const [y,cu] of E[n][k])L.push([k,y,1,cu]);
-for(const [k,y,s,cu,ot] of L){if(cu<1.25||cu>1.95||(YA[n]||[]).some(z=>choca(z,k)))continue;const q=MC.pr(ix,x,k,y),p0=s>0?q:1-q,ok=z=>MC.val(k,z)>=y==s>0,te=x.g.filter(ok).length/x.g.length,u=x.g.slice(-10).filter(ok).length;if(p0<.55||te<.57||u<6)continue;const p=MC.unx(x,k,p0,MC.casa(cu,ot,s,F[k]?0:1),s);if(p<min)continue;c.push({x,k,y,s:ot?s:0,p,u,te,cu})}}
-c.sort((a,b)=>valor?b.p*b.cu-a.p*a.cu:b.p-a.p);const o=[],j=new Set(),m={};for(const z of c){const f=z.k+(z.s<0?'-':'');if(j.has(z.x.id)||(m[f]||0)>=por)continue;j.add(z.x.id);m[f]=(m[f]||0)+1;o.push(z);if(o.length>=tope)break}return o};
+for(const [k,y,s,cu,ot] of L){if(cu<1.25||cu>1.95||(YA[n]||[]).some(z=>choca(z,k)))continue;const q=MC.pr(ix,x,k,y),p0=s>0?q:1-q,ok=z=>MC.val(k,z)>=y==s>0,te=x.g.filter(ok).length/x.g.length,u=x.g.slice(-10).filter(ok).length;if(p0<.55||te<.57||u<6)continue;const p=MC.unx(x,k,p0,MC.casa(cu,ot,s,F[k]?0:1),s);const ig=fijo?.get(n+k+(s<0?'u':''))==y;if(p<min-(ig?.01:0))continue;c.push({x,k,y,s:ot?s:0,p,u,te,cu,ig})}}
+c.sort((a,b)=>valor?b.p*b.cu*(b.ig?1.04:1)-a.p*a.cu*(a.ig?1.04:1):b.p-a.p);const o=[],j=new Set(),m={};for(const z of c){const f=z.k+(z.s<0?'-':'');if(j.has(z.x.id)||(m[f]||0)>=por)continue;j.add(z.x.id);m[f]=(m[f]||0)+1;o.push(z);if(o.length>=tope)break}return o};
 // combinadas: un pick por partido y uno por jugador, así cada pata va por su cuenta y la cuota es la multiplicación exacta.
 // entre todas las que llegan a la cuota pedida se queda la más probable. usa = picks ya puestos en otra
 MC.cuo=p=>Math.max(1.02,1.108*(p/100)**-.602);MC.cuP=p=>p.cu||+(MC.cuo(p.p)*(p.k=='TP'?.92:1)).toFixed(2);
@@ -137,9 +138,9 @@ const b=R.filter(r=>r.n==juegos&&r.c>=lm).sort((x,y)=>y.a-x.a)[0];return b?{j:b.
 /* v9.8 (31-dic): menos patas y mejores. Los parlays usan Mejores, Más picks y Podrían ponerse, con titulares y cuota de 1.15 o más; ya no usan Otros, que era lo que más los tumbaba */
 MC.BLOQ=[['bl2','En bloques',{meta:3.2,juegos:2,min:2,max:2,piso:68}]];
 MC.TIPOS=[['dob','Doble',{meta:1.7,min:2,max:2,piso:68,fam:1}],['tri','Triple',{meta:2.4,min:3,max:3,piso:68,fam:2}],['at2','Atrevida',{meta:5,min:4,max:6,piso:62,fam:2}]];MC.PARL=[MC.TIPOS[0],MC.TIPOS[1],MC.BLOQ[0],MC.TIPOS[2]];
-MC.auto=(r,N=5,LN)=>toma(MC.cand(r,LN),N,1,2);
+MC.auto=(r,N=5,LN,fijo)=>toma(MC.cand(r,LN,fijo),N,1,2).sort((a,b)=>b.p-a.p);
 // más picks: hasta 12 por partido, 3 por mercado y 2 por jugador, sin repetir los de arriba
-MC.mas=(r,LN)=>{const c=MC.cand(r,LN),a=new Set(toma(c,5,1,2));return toma(c,12,2,3).filter(z=>!a.has(z))};
+MC.mas=(r,LN,fijo)=>{const c=MC.cand(r,LN,fijo),a=new Set(toma(c,5,1,2));return toma(c,12,2,3).filter(z=>!a.has(z))};
 // puntos de cada equipo: lo que anota y lo que recibe el rival; el piso queda 12 puntos abajo (504 casos: 86%)
 // línea 12 puntos por debajo de lo esperado: mitad nuestra media y mitad lo que espera el mercado (mk); es = primer escalón real [línea, cuota]
 const FI=z=>.5*(1+Math.sign(z)*Math.sqrt(1-Math.exp(-2*z*z/Math.PI)));MC.gana=m=>FI(m/13.5);
