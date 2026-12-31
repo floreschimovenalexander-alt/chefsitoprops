@@ -18,7 +18,7 @@ if(b=q('[data-mo]')){MO=b.dataset.mo;pintaP();const o=$('merc').querySelector('.
 if(q('[data-arm]')){ARM=true;MK='*';if(TAB=='picks')pintaP();else location.hash='picks';scrollTo(0,0);return}
 if(q('[data-noarm]')){ARM=false;pintaP();return}
 if(q('[data-listo]')){ARM=false;ABR='mia';if(TAB=='combinadas')pintaP();else location.hash='combinadas';setTimeout(()=>$('b-mia')?.scrollIntoView({block:'center'}),60);return}
-if(q('[data-vac]')){miaPon([]);ABR='blo';pintaP();return}
+if(q('[data-vac]')){miaPon([]);ABR='dob';pintaP();return}
 if(b=q('[data-qx]')){miaPon(mia().filter(p=>p.id!=b.dataset.qx));pintaP();return}
 if(b=q('[data-usa]')){const c=combis().find(c=>c.id==b.dataset.usa);miaPon(c.ps);ABR='mia';pintaP();$('b-mia')?.scrollIntoView({block:'center',behavior:'smooth'});dice('Copiado en El tuyo: quita o añade lo que quieras.');return}
 if(b=q('[data-co]')){const i=b.dataset.co;comparteC(i=='mia'?{id:'mia',ps:mia()}:combis().find(c=>c.id==i));return}

@@ -39,7 +39,7 @@ MC.quinteto=(ix,t,fuera)=>{const {P,T}=ix,L=T[t].length,ult=T[t].at(-1).st.filte
 // de lo que decíamos; en puntos y sumas solo cambia lejos de la media, donde cumplía más
 const W96={R:[-.083,.888,.237,.585,-.765],A:[-.142,1.066,-.267,.696,-.504],t:[-.188,1.116,-.245,.3,.02],P:[-.017,1.173,-.527,.467,-1.013],RA:[-.008,.985,-.107,.914,-1.451],PRA:[-.007,1.157,-.644,.875,-1.535]};W96.PR=W96.PA=W96.PRA;
 // v9.7: lo que hizo contra este rival en el año no se repite (engaña, sobre todo en triples), y lo que hizo sin el compañero que falta, en triples, tampoco
-MC.W10={sinT:.3,h2h:{t:-.25,P:-.1,PR:-.1,PA:-.1,PRA:-.1}};
+/* x: robos, tapones, faltas, libres y triples intentados decían de más (temporada, 133 000 líneas): se acercan al centro */MC.W10={x:{bl:[-.162,.816],s:[-.112,.789],sb:[-.135,.834],pf:[.006,.796],fta:[0,.823],t3a:[.031,.881],tl:[-.013,.832],d:[-.011,.887],fg:[.003,.888],fga:[.008,.902]},sinT:.3,h2h:{t:-.25,P:-.1,PR:-.1,PA:-.1,PRA:-.1}};
 MC.margen=(k,q,s0)=>{const w=W96[k],r=Math.log(Math.max(.05,q)),s=Math.max(-3.9,Math.min(3.9,s0)),z=w[0]+w[1]*s+w[2]*r+w[3]*Math.max(0,r)**2+w[4]*Math.min(0,r)**2,c=/^[RAt]$/.test(k)?1:Math.max(0,Math.min(1,(r-.35)/.25));return Math.min(.985,Math.max(.01,1/(1+Math.exp(-(c*z+(1-c)*s)))))};
 // proyección de un partido: media y probabilidad de cada línea (v9.4)
 MC.proy=(ix,H,A,fuera,tit,ts)=>{const {P,T}=ix,rk=MC.rk(ix),net=t=>mean(T[t].map(x=>x.pf-x.pa)),lg=p=>Math.log(p/(1-p)),out=[];for(const [t,op] of [[H,A],[A,H]]){const L=T[t].length;let vm=0;for(const n of fuera)if(P[n]?.t==t)for(const y of P[n].g)if(y.t==t&&y.i>=L-5)vm+=y.m/5;const b=vm<8?0:vm<25?1:vm<45?2:vm<70?3:4,home=t==H,e=(net(t)-net(op))*.9+(home?1.4:-1.4),rest=(ts-T[t].at(-1).ts)/86400;const grandes=fuera.filter(n=>P[n]?.t==t&&P[n].g.some(z=>z.t==t)&&mean(P[n].g.map(z=>z.m))>=20);
@@ -79,7 +79,7 @@ const WX={s:[15,1,60,.049,1.071,1.157],to:[15,1,60,.03,1.092,1.753],pf:[80,1,60,
 const nbx=(mu,y,r)=>{const p=r/(r+mu);let c=0,t=p**r;for(let i=0;i<y;i++){c+=t;t*=(r+i)/(i+1)*(1-p)}return 1-c},vmx=(g,f,H)=>{const w=.5**(1/H);let a=0,b=0;for(const z of g){a=a*w+f(z);b=b*w+1}return a/b};
 const dejaX=(ix,op,k)=>{const C=ix.dx??={};if(!C[k]){const a={},f=MC.X[k];let t=0,n=0;for(const v of Object.values(ix.P))for(const z of v.g)a[z.o]=(a[z.o]||0)+f(z.x);for(const o in a){t+=a[o];n+=ix.T[o].length}const m=t/n;C[k]=Object.fromEntries(Object.keys(a).map(o=>[o,(a[o]+10*m)/(ix.T[o].length+10)/m]))}return C[k][op]??1};
 MC.mediaX=(ix,x,k)=>{const [H,rv]=WX[k],f=MC.X[k];return Math.max(.05,vmx(x.g,z=>f(z.x),H)/vmx(x.g,z=>z.m,H)*x.min*dejaX(ix,x.op,k)**rv)};
-MC.prX=(ix,x,k,y)=>{const [,,r,a,b,c]=WX[k],f=MC.X[k],p0=lmt(nbx(MC.mediaX(ix,x,k),y,r)),te=x.g.filter(z=>f(z.x)>=y).length/x.g.length;return sgm(a+b*lgt(p0)+c*(te-p0))};
+MC.prX=(ix,x,k,y)=>{const [,,r,a,b,c]=WX[k],f=MC.X[k],p0=lmt(nbx(MC.mediaX(ix,x,k),y,r)),te=x.g.filter(z=>f(z.x)>=y).length/x.g.length;const q=a+b*lgt(p0)+c*(te-p0),[a2,b2]=MC.W10.x[k]||[0,1];return sgm(a2+b2*q)};
 MC.val=(k,z)=>F[k]?F[k](z):MC.X[k](z.x);MC.pr=(ix,x,k,y)=>F[k]?x.pr(k,y):MC.prX(ix,x,k,y);
 // picks automáticos: titulares fijos, línea cerca de la media, un pick por jugador y dos por mercado
 MC.DM={P:5,R:2.5,A:2.5,t:9,RA:3,PRA:7};
@@ -134,8 +134,9 @@ MC.bloques=(ps,{meta,juegos,min=2,max=3,piso=70,usa=new Set()})=>{const G={};for
 const m={};for(const b of L){const k=Math.floor(b.c/.05);if(!m[k]||b.a>m[k].a)m[k]=b}B.push(Object.values(m))}
 const lm=Math.log(meta);let R=[{a:0,c:0,s:[],n:0}];for(const bs of B){const N=[...R];for(const r of R)if(r.n<juegos)for(const b of bs)N.push({a:r.a+b.a,c:r.c+b.c,s:[...r.s,...b.s],n:r.n+1});const C={};for(const r of N){const k=r.n+'_'+Math.min(Math.floor(r.c/.04),Math.floor(lm/.04)+2);(C[k]??=[]).push(r)}R=Object.values(C).flatMap(v=>v.sort((x,y)=>y.a-x.a).slice(0,6))}
 const b=R.filter(r=>r.n==juegos&&r.c>=lm).sort((x,y)=>y.a-x.a)[0];return b?{j:b.s.map(q=>q.id),cu:+Math.exp(b.c).toFixed(2),p:MC.junta(b.s),bl:1}:null};
-MC.BLOQ=[['blo','En bloques',{meta:3.5,juegos:3,min:2,max:3,piso:72}],['blc','Corto',{meta:1.9,juegos:2,min:2,max:2,piso:74}]];
-MC.TIPOS=[['hoy','La de hoy',{meta:3,min:3,max:5,piso:60,fam:3}],['atr','Atrevida',{meta:6,min:4,max:7,piso:56,fam:3}]];
+/* v9.8 (31-dic): menos patas y mejores. Los parlays usan Mejores, Más picks y Podrían ponerse, con titulares y cuota de 1.15 o más; ya no usan Otros, que era lo que más los tumbaba */
+MC.BLOQ=[['bl2','En bloques',{meta:3.2,juegos:2,min:2,max:2,piso:68}]];
+MC.TIPOS=[['dob','Doble',{meta:1.7,min:2,max:2,piso:68,fam:1}],['tri','Triple',{meta:2.4,min:3,max:3,piso:68,fam:2}],['at2','Atrevida',{meta:5,min:4,max:6,piso:62,fam:2}]];MC.PARL=[MC.TIPOS[0],MC.TIPOS[1],MC.BLOQ[0],MC.TIPOS[2]];
 MC.auto=(r,N=5,LN)=>toma(MC.cand(r,LN),N,1,2);
 // más picks: hasta 12 por partido, 3 por mercado y 2 por jugador, sin repetir los de arriba
 MC.mas=(r,LN)=>{const c=MC.cand(r,LN),a=new Set(toma(c,5,1,2));return toma(c,12,2,3).filter(z=>!a.has(z))};
