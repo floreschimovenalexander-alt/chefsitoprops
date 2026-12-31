@@ -1,0 +1,119 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chefsito Props//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chefsito Props
+BEGIN:VEVENT
+UID:2026-12-31-MIL-ATL@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20261231T200000Z
+DTEND:20261231T223000Z
+SUMMARY:Milwaukee – Atlanta
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-LAC-CLE@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20261231T200000Z
+DTEND:20261231T223000Z
+SUMMARY:LA Clippers – Cleveland
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-ORL-IND@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20261231T200000Z
+DTEND:20261231T223000Z
+SUMMARY:Orlando – Indiana
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-DEN-MIN@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20261231T210000Z
+DTEND:20261231T233000Z
+SUMMARY:Denver – Minnesota
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-BKN-SAC@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20261231T230000Z
+DTEND:20270101T013000Z
+SUMMARY:Brooklyn – Sacramento
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-LAL-NOP@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T033000Z
+SUMMARY:LA Lakers – New Orleans
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-MIA-OKC@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20270101T010000Z
+DTEND:20270101T033000Z
+SUMMARY:Miami – Oklahoma City
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-31-NYK-PHX@chefsitoprops
+DTSTAMP:20261231T120000Z
+DTSTART:20270101T020000Z
+DTEND:20270101T043000Z
+SUMMARY:New York – Phoenix
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
