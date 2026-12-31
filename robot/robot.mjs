@@ -69,10 +69,10 @@ const mg=pe[e.H]-pe[e.V],fa=mg>0?e.H:e.V;if(e.mk[e.H]&&Math.abs(mg)>=9&&!ya.has(
 // la lista a mano se corrige sola antes de cada partido: sale quien no juega, quien no es titular confirmado o baja de 70;
 // entra el mejor automático de ese partido. Lo que ya empezó no se toca
 const cuDe=(n,k,l)=>(Object.entries(LN||{}).find(([m])=>MC.nz(m)==MC.nz(n))?.[1]?.[k]||[]).find(e=>e[0]==l)?.[1];
-const LISTA=[];if(man?.picks?.length){const st=Object.fromEntries(partidos.map(p=>[p.g,p])),hh=MC.lima(AH/1e3).slice(11,16),falta={},prev=ant?.picks?.filter(p=>p.li=='final')||[];
+const LISTA=[],SAL={...(ant?.sal||{})};if(man?.picks?.length){const st=Object.fromEntries(partidos.map(p=>[p.g,p])),hh=MC.lima(AH/1e3).slice(11,16),falta={},prev=ant?.picks?.filter(p=>p.li=='final')||[];
 for(const g of partidos)if(g.st!='pre'&&prev.some(p=>p.g==g.g))LISTA.push(...prev.filter(p=>p.g==g.g));
 for(const p0 of man.picks){const g=st[p0.g];if(g&&g.st!='pre'&&prev.some(p=>p.g==p0.g))continue;const p={...p0};if(!g||g.st!='pre'||!MC.F[p.k]||p.li!='final'){LISTA.push(p);continue}const x=HX[MC.nz(p.n)],x2=HX2[MC.nz(p.n)],por=!x?'no juega':!x.isT&&g.qc?.includes(p.t)?'sale de suplente':x.duda&&!(x.isT&&g.qc?.includes(x.t))?'está en duda':'';let q=x?x.pr(p.k,p.l):0;if(x&&x2)q=(q+x2.pr(p.k,p.l))/2;{const c=cuDe(p.n,p.k,p.l);if(x&&c){q=MC.une(q,MC.casa(c));p.cu=+(+c).toFixed(2)}}q*=100;
-if(por||q<69.5){(falta[p.g]??=[]).push([p,por||'bajó a '+Math.round(q)]);continue}p.p=Math.round(q);LISTA.push(p)}
+/* si ya salió por bajar de 70, no vuelve por un punto: hace falta 73 */if(por||q<(ant?.sal?.[p.id]?73:69.5)){if(!por)SAL[p.id]=1;(falta[p.g]??=[]).push([p,por||'bajó a '+Math.round(q)]);continue}p.p=Math.round(q);LISTA.push(p)}
 for(const g in falta)for(const [p,por] of falta[g]){console.log('sale de la lista:',p.q,'·',por);const a=picks.filter(z=>z.g==g&&z.li=='auto'&&z.p>=74&&!HX[MC.nz(z.n)]?.duda&&!LISTA.some(l=>MC.nz(l.n)==MC.nz(z.n))).sort((a,b)=>b.p-a.p)[0];if(a){const v=prev.find(l=>l.id=='f'+a.id);LISTA.push({...a,id:'f'+a.id,li:'final',s:0,en:v?.en||hh});console.log('entra:',a.q,a.p)}}}
 // todas las líneas leídas, con su porcentaje
 const SA=TODO?LI.sale(TODO,ix,HX,(n,k,y)=>MV[MC.nz(n)]?.(k,y)||0):null,escR=(n,g,k)=>{const e=SA?.g[g]?.j?.find(p=>MC.nz(p[0])==MC.nz(n))?.[4]?.[k]?.[0];return e?[e[0],MC.cuM(e[1],MV[MC.nz(n)]?.(k,e[0])||0),e[2]]:0};
@@ -84,7 +84,7 @@ const otra=(ant?.combi||[]).filter(q=>q.id!=id).flatMap(q=>q.j),c=arma(pre,{...o
 for(const p of [...LISTA,...picks])if(p.cu&&MV[MC.nz(p.n)])p.ce=1;else delete p.ce;if(TODO&&EV.length)pon(path.join(D,'base.json'),BASE);
 // los que más se espera que hagan esta noche en cada cosa: [nombre, equipo, partido, media de hoy, línea de 70%, su porcentaje, primer escalón de la casa [línea, cuota, %], lo que hizo (-1 si no jugó)]
 const lid=EV.some(e=>e.st!='pre')&&ant?.lid||Object.fromEntries(['P','R','A','t'].map(k=>[k,Object.values(HX).filter(x=>!x.duda&&x.isT&&x.min>=20).sort((a,b)=>b.m[k]-a.m[k]).slice(0,8).map(x=>{const L=MC.lineaDe(x,k)||1;return [x.n,x.t,x.home?x.op+'@'+x.t:x.t+'@'+x.op,+x.m[k].toFixed(1),L,Math.round(100*x.pr(k,L))]}).map(z=>[...z,escR(z[0],z[2],k)])]));
-if(!ant?.cerrado){const rkH={};for(const e of EV)for(const t of [e.H,e.V])if(rk[t])rkH[t]=rk[t];pon(f0,{f:HOY,...(man?.nota?{nota:man.nota}:{}),partidos,rk:rkH,picks:[...LISTA,...picks],...(combi.length?{combi}:{}),lid})}
+if(!ant?.cerrado){const rkH={};for(const e of EV)for(const t of [e.H,e.V])if(rk[t])rkH[t]=rk[t];pon(f0,{f:HOY,...(Object.keys(SAL).length?{sal:SAL}:{}),...(man?.nota?{nota:man.nota}:{}),partidos,rk:rkH,picks:[...LISTA,...picks],...(combi.length?{combi}:{}),lid})}
 // todas las líneas de la noche, con su porcentaje. Los partidos que ya empezaron se quedan como estaban
 if(TODO){const f=path.join(D,'todo-'+HOY+'.json'),a=lee(f);if(!a?.cerrado){const o=SA;for(const p of partidos)if(p.st!='pre'&&a?.g?.[p.g])o.g[p.g]=a.g[p.g];pon(f,o)}}
 // 4. jugadores por equipo
