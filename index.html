@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-app="e0494744d3" data-tema="oscuro">
+<html lang="es" data-app="0940510d1e" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <title>Chefsito Props</title>
@@ -142,11 +142,16 @@ nav a{display:grid;justify-items:center;gap:2px;padding:6px 0 5px;color:var(--sf
 /* guía y avisos */
 .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 dialog{border:0;border-radius:18px;padding:20px 18px;max-width:min(400px,calc(100vw - 28px));background:var(--s1);color:var(--ink)}dialog::backdrop{background:#08090dd9}dialog>p{margin-top:9px;color:var(--sf)}dialog p b{font-weight:650;color:var(--ink)}
-#guia{width:min(560px,calc(100vw - 20px));max-width:none;max-height:min(88dvh,820px);padding:0;overflow:hidden}#guia[open]{display:flex;flex-direction:column}
+#avisos{width:min(440px,calc(100vw - 20px));max-width:none;max-height:min(88dvh,760px);padding:0;overflow:hidden}#avisos[open]{display:flex;flex-direction:column}#guia{width:min(560px,calc(100vw - 20px));max-width:none;max-height:min(88dvh,820px);padding:0;overflow:hidden}#guia[open]{display:flex;flex-direction:column}
 .gh{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 10px 18px;border-bottom:1px solid var(--ln)}.gh button{width:38px;padding:0;background:none}.gh svg{width:17px;height:17px;display:block;margin:auto}
 .gb{overflow-y:auto;padding:14px 18px 22px;display:grid;gap:20px}.gb h3{margin-bottom:7px}.gb p{color:var(--sf);margin:0}.gb p+p{margin-top:6px}.gb .gr{background:var(--s2);margin-bottom:11px}.gb .gr .fila{cursor:default}
 .gd{display:grid;grid-template-columns:92px minmax(0,1fr);gap:7px 12px;margin:0;font-size:13.5px}.gd dt{font-weight:650}.gd dd{margin:0;color:var(--sf)}.gn1{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 .pas{list-style:none;counter-reset:p;display:grid;gap:9px}.pas li{counter-increment:p;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;color:var(--sf)}.pas li::before{content:counter(p);width:24px;height:24px;border-radius:8px;background:var(--s2);color:var(--ac);font-weight:700;display:grid;place-items:center;font-size:12.5px}.pas b{color:var(--ink);font-weight:650}
+
+.top .ic#camp{position:relative}.top .ic.si{color:var(--ac)}.top .ic.si::after{content:"";position:absolute;right:7px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.avt,.avl button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;background:var(--s2);color:var(--ink);border-radius:12px}.avl button{min-height:48px}.avt{min-height:auto!important;height:auto}.avt span{flex:1;min-width:0}.avt b{display:block;font-weight:650}.avt small{display:block;color:var(--sf);font-size:12.5px;font-weight:400;margin-top:2px}.avl{display:grid;gap:6px}.avl button{padding:8px 12px}.avl b{flex:1;min-width:0;font-weight:600;font-size:13.5px}.avl .nu{color:var(--sf);font-size:13px}
+.avt i,.avl i{flex:none;width:40px;height:24px;border-radius:12px;background:var(--ln);position:relative;transition:background .15s}.avt i::after,.avl i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}[aria-checked=true]>i{background:var(--ac)}[aria-checked=true]>i::after{transform:translateX(16px)}
+.avm{display:flex;gap:6px}.avm button{flex:1;padding:8px 4px;font-size:13px}.avn{font-size:13px}.avc .bt{display:block;text-align:center;margin:11px 0 7px;padding:12px;border-radius:12px;background:var(--ac);color:#1b0d03;font-weight:700;text-decoration:none}
 
 @media(min-width:1040px){
 body{font-size:14.5px}.top>div{padding:10px 20px}.top h1{font-size:16px;margin-right:0}
@@ -155,7 +160,7 @@ nav{position:static;display:flex;border:0;padding:0;margin:0 auto 0 26px;gap:2px
 .ficha{position:sticky;inset:auto;top:64px;z-index:1;max-height:calc(100dvh - 78px);border-radius:16px;scrollbar-width:thin}.fh{border-radius:16px 16px 0 0}.ficha .volver{visibility:hidden}.fh .id{margin-top:-16px}
 .barra{top:56px}.barra,.rail{margin-inline:0}.barra .rail,.rail{padding-inline:2px}
 .calor{margin-inline:0;padding-inline:0}.calor td:first-child,.calor th:first-child{left:0;padding-left:0;margin-left:0}}
-@media(max-width:374px){.top>div{gap:5px}.top h1{font-size:13.5px;white-space:normal;line-height:1.05}#inst{padding:4px 10px;font-size:12.5px}.top .ic{width:33px}}
+@media(max-width:430px){.top>div{gap:6px}.top h1{font-size:14px;white-space:normal;line-height:1.05}.top .ic{width:34px}}@media(max-width:374px){.top>div{gap:3px;padding-inline:10px}.top h1{font-size:13px}#inst{padding:4px 8px;font-size:12px}.top .ic{width:31px}}
 @media(max-width:374px){h2{font-size:21px}.seg3 svg{display:none}.exp li{grid-template-columns:62px minmax(0,1fr)}.gc{grid-template-columns:minmax(0,1fr);justify-items:center}.gc>div{width:100%}.gc .bal{margin:auto}.cmp3 .nu{font-size:17px}.hs b{font-size:17px}.duo>div{grid-template-columns:52px minmax(0,1fr) 50px minmax(0,1fr) 52px;gap:5px}.fila{grid-template-columns:38px minmax(0,1fr) 34px 42px;gap:0 8px}.fila.vi{grid-template-columns:38px minmax(0,1fr) 42px}.ca{width:38px;height:38px;border-radius:11px}.fila .cp:nth-child(2){display:none}}
 
 .fila.fuera .q b,.fila.fuera .an,.fila.fuera .de,.fila.fuera .mini,.fila.fuera .ca{opacity:.45}.nota.ul{color:var(--me);font-weight:600}.avb{margin:10px 0;padding:9px 12px;border-radius:9px;font-weight:600;font-size:13.5px;background:color-mix(in oklab,var(--no) 18%,transparent);color:var(--no)}.avb.d{background:color-mix(in oklab,var(--meg) 18%,transparent);color:var(--me)}
@@ -357,6 +362,7 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 <a href="#resultados"><svg class="i" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500a3.5 3.5 0 0 0 3.5 4M16 6h3.500a3.5 3.5 0 0 1-3.5 4M12 14v4M8 20h8"/></svg>Resultados</a>
 </nav>
 <button type="button" id="inst" class="on" hidden>Descargar</button>
+<button type="button" class="ic" id="camp" aria-label="Avisos de partidos"><svg class="i" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 19.500a2.200 2.200 0 0 0 4 0"/></svg></button>
 <button type="button" class="ic" data-guia aria-label="Guía: cómo se lee un pick"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.500a2.5 2.5 0 1 1 3.5 2.300c-.8.4-1.1.9-1.1 1.700M12 16.600v.1"/></svg></button>
 <button type="button" class="ic" id="tema" aria-label="Cambiar entre claro y oscuro"></button>
 </div></header>
@@ -417,6 +423,7 @@ details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;displ
 </div>
 <div id="mesa" role="status" hidden></div>
 <div id="aviso" role="status" hidden></div>
+<dialog id="avisos" aria-labelledby="av1"><div class="gh"><h2 id="av1">Avisos de partidos</h2><button type="button" id="avx" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gb" id="avb"></div></dialog>
 <dialog id="guia" aria-labelledby="gt1"><div class="gh"><h2 id="gt1">Cómo se lee un pick</h2><button type="button" data-gx aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gb" id="gb"></div></dialog>
 <dialog id="edad"><h2>Solo para mayores de 18 años</h2><p>Aquí verás probabilidades y análisis de básquet. Ningún pick es seguro.</p><p><b>Los juegos y apuestas deportivas a distancia realizados en exceso pueden causar ludopatía.</b></p><p id="ed-no" hidden>Entonces esta app no es para ti. Puedes cerrarla.</p><div class="acc"><button type="button" class="on" id="ed-si">Tengo 18 años o más</button><button type="button" id="ed-n">No</button></div></dialog>
 <script type="application/json" id="emb">null</script>
@@ -627,7 +634,7 @@ resultados:['Cómo leer los resultados',()=>[['<b class="nu exn">8 de 10</b>','<
 const expl=id=>{EXP[id]??=(()=>{const n=!LS.g('x.'+id,0);LS.s('x.'+id,1);return n})();const [t,f]=EXT[id];return `<section class="exp ${EXP[id]?'ab':''}"><button type="button" data-ex="${id}" aria-expanded="${EXP[id]}"><span class="exi">?</span>${t}${flecha}</button>${EXP[id]?`<ul>${f().map(([v,x])=>`<li><span>${v}</span><p>${x}</p></li>`).join('')}</ul>${id=='picks'?'<button type="button" class="exg" data-guia>Ver la guía completa</button>':''}`:''}</section>`};
 const cab3=(t,s,x='')=>`<div class="cb3"><div><h3>${t}</h3>${s?`<p>${s}</p>`:''}</div>${x}</div>`;
 // cinta de partidos, siempre arriba
-const cinta=()=>{const L=$('cinta'),x=L.scrollLeft;L.innerHTML=DIA.partidos.map(g=>{const s=gst(g.g),c=corre(s);return `<button type="button" data-cin="${esc(g.g)}" class="${s.st=='vivo'?'vv':s.st=='fin'?'fi':''}"><span>${escudo(g.v,16)}${esc(g.v)}<b class="nu">${c?s.mv:''}</b></span><span>${escudo(g.l,16)}${esc(g.l)}<b class="nu">${c?s.ml:''}</b></span><small>${s.st=='vivo'?esc((s.t||'En vivo').replace('quedan ','').replace(' cuarto','')):s.st=='fin'?'Final':esc(g.h||'')}</small></button>`}).join('');L.hidden=!DIA.partidos.length;L.scrollLeft=x};
+const cinta=()=>{const L=$('cinta'),x=L.scrollLeft;L.innerHTML=DIA.partidos.map(g=>{const s=gst(g.g),c=corre(s);return `<button type="button" data-cin="${esc(g.g)}" class="${s.st=='vivo'?'vv':s.st=='fin'?'fi':''}"><span>${escudo(g.v,16)}${esc(g.v)}<b class="nu">${c?s.mv??'':''}</b></span><span>${escudo(g.l,16)}${esc(g.l)}<b class="nu">${c?s.ml??'':''}</b></span><small>${s.st=='vivo'?esc((s.t||'En vivo').replace('quedan ','').replace(' cuarto','')):s.st=='fin'?'Final':esc(g.h||'')}</small></button>`}).join('');L.hidden=!DIA.partidos.length;L.scrollLeft=x};
 
 // ================= Combinadas, otros picks y la que arma cada uno
 const enP=()=>['picks','combinadas','otros','altas','elegir','todas'].includes(TAB);
@@ -678,7 +685,7 @@ return (cs.map(c=>boleto(c)).join('')||`<div class="vacio"><h3>${F0==hoyL()?'Tod
 const abreG=g=>{if(g.g in PLG)return !PLG[g.g];if(ARM)return true;const v=DIA.partidos.filter(x=>gst(x.g).st!='fin'),s=gst(g.g).st;return s=='vivo'||(v.length?DIA.partidos.length<=4&&s!='fin'||v.filter(x=>gst(x.g).st!='vivo').slice(0,2).includes(g):DIA.partidos.length<=4)};
 const todoA=()=>DIA.partidos.every(abreG);
 const caja=(g,y)=>{const s=gst(g.g),ul=ultima(g),pl=!abreG(g),v=y.filter(p=>bajaDe(p)!='out'),e=v.map(estado),ok=e.filter(x=>x=='ok').length,n=v.length,[a,b]=dos(g.v,g.l);
-return `<section class="pa" style="--a:${a};--b:${b}"><button type="button" class="pah" data-pl="${esc(g.g)}" aria-expanded="${!pl}"><span class="es2">${escudo(g.v,30)}${escudo(g.l,30)}</span><span class="pn"><b>${esc(ciu(g.v))} – ${esc(ciu(g.l))}</b><small class="${s.st=='vivo'?'viv':''}">${s.st=='vivo'?`${esc(s.t.replace('quedan ',''))}. Van ${ok} de ${n}`:s.st=='fin'?`${ok} de ${n} cumplidos`:n+(n==1?' pick':' picks')}</small></span><span class="nu">${corre(s)?esc(s.mv)+' – '+esc(s.ml):esc(g.h||'')}</span>${flecha}${pl?`<span class="pcm">${cams(orden(y).slice(0,7))}${corre(s)?tramos(e):''}</span>`:''}</button>${pl?'':`${ul?`<p class="nota ul">${esc(ul)}</p>`:!corre(s)&&g.n?`<p class="nota">${esc(g.n)}</p>`:''}<div class="gr">${orden(y).map(p=>fila(p)).join('')}</div>`}</section>`};
+return `<section class="pa" style="--a:${a};--b:${b}"><button type="button" class="pah" data-pl="${esc(g.g)}" aria-expanded="${!pl}"><span class="es2">${escudo(g.v,30)}${escudo(g.l,30)}</span><span class="pn"><b>${esc(ciu(g.v))} – ${esc(ciu(g.l))}</b><small class="${s.st=='vivo'?'viv':''}">${s.st=='vivo'?`${esc((s.t||'En vivo').replace('quedan ',''))}. Van ${ok} de ${n}`:s.st=='fin'?`${ok} de ${n} cumplidos`:n+(n==1?' pick':' picks')}</small></span><span class="nu">${corre(s)&&s.mv!=null?esc(s.mv)+' – '+esc(s.ml):esc(g.h||'')}</span>${flecha}${pl?`<span class="pcm">${cams(orden(y).slice(0,7))}${corre(s)?tramos(e):''}</span>`:''}</button>${pl?'':`${ul?`<p class="nota ul">${esc(ul)}</p>`:!corre(s)&&g.n?`<p class="nota">${esc(g.n)}</p>`:''}<div class="gr">${orden(y).map(p=>fila(p)).join('')}</div>`}</section>`};
 const chips=(L,sel,a)=>{const mx=$('merc').scrollLeft;$('merc').innerHTML=L.map(([k,t,n])=>`<button type="button" class="${sel==k?'on':''}" ${a}="${k}" aria-pressed="${sel==k}">${t}<small>${n}</small></button>`).join('');$('merc').scrollLeft=mx;$('merc').parentNode.hidden=!L.length};
 const pOtros=()=>{const o=otros(),a=o.filter(p=>bajaDe(p)!='out'),e=a.map(estado),ok=e.filter(x=>x=='ok').length,no=e.filter(x=>x=='no').length;if(MO!='*'&&!o.some(p=>pasaM(p,MO)))MO='*';
 $('frase').textContent=!o.length?'':ok+no?`${cpl(ok)}, ${fal(no)}${a.length-ok-no?` y ${a.length-ok-no} por definir`:''}. Se esperaban unos ${Math.round(a.reduce((s,p)=>s+p.p,0)/100)}.`:'Líneas más altas, cerca de lo que cada uno hace siempre. Pagan más y fallan más.';
@@ -922,6 +929,27 @@ $('r-bol').innerHTML=(IX.boletos||[]).map(([n,p])=>bar(n+(n==1?' pick':' picks')
 const guarda=async(id,ch)=>{const o={...(MAR[id]||{}),...ch};for(const k in o)if(!o[k])delete o[k];MAR={...MAR,[id]:o};pinta();if(db){try{const r=db.doc('marcas/'+F0+'_'+id);o.j||o.m?await r.set({f:F0,id,...o}):await r.delete()}catch(e){alert_('No se pudo guardar. Inténtalo otra vez.')}}else LS.s('mar.'+F0,MAR)};
 const alert_=t=>{$('frase').textContent=t};
 const mios=async(p,del)=>{if(db){try{del?await db.doc('propios/'+p.id).delete():await db.collection('propios').add({...p,f:F0})}catch(e){alert_('No se pudo guardar. Inténtalo otra vez.')}}else{MIOS=del?MIOS.filter(x=>x.id!=p.id):[...MIOS,{...p,id:'m'+Date.now()}];LS.s('mios.'+F0,MIOS);pinta()}};
+// ================= avisos antes de cada partido
+// con la app abierta avisa sola; para que avise cerrada, los partidos se pasan al calendario del teléfono (datos/avisos/FECHA.ics, lo escribe el robot)
+const AV0={on:0,m:15,no:[]},avG=()=>({...AV0,...LS.g('av',{})}),avS=o=>LS.s('av',{...avG(),...o});
+const avIni=g=>{const [h,m]=(g.h||'').split(':').map(Number);return isNaN(h)?NaN:Date.parse(`${hoyL()}T${String(h).padStart(2,'0')}:${String(m||0).padStart(2,'0')}:00-05:00`)+(h<7?864e5:0)};
+const avPar=()=>{if(DIA.f==hoyL()){const j=DIA.partidos.map(g=>{const b=enLista().filter(p=>p.g==g.g&&p.p).sort((a,b)=>b.p-a.p)[0];return {g:g.g,h:g.h,st:gst(g.g).st,x:b?`${b.q||b.n}, ${b.p}%`:''}});LS.s('av.g',{f:DIA.f,j});return j}const o=LS.g('av.g',{});return o.f==hoyL()?o.j:[]};
+const avPuede=()=>'Notification' in window&&'serviceWorker' in navigator;
+const avLanza=async(t,b,g)=>{if(avPuede()&&Notification.permission=='granted')try{const r=await navigator.serviceWorker.ready;await r.showNotification(t,{body:b,icon:'iconos/icono-192.png',badge:'iconos/icono-192.png',tag:'p-'+g,lang:'es',vibrate:[120,60,120],data:{u:'./#partidos/'+encodeURIComponent(g)}});return 1}catch(e){}dice(`<b>${esc(t)}</b><br>${esc(b)}`);return 0};
+const avMira=()=>{const a=avG();if(!a.on)return;const f=hoyL(),h=LS.g('av.h',{}),ya=h.f==f?h.j:[],n=Date.now();for(const g of avPar()){const q=avIni(g)-n;if(!(q>0)||q>a.m*6e4||ya.includes(g.g)||a.no.includes(f+g.g)||corre(g))continue;ya.push(g.g);LS.s('av.h',{f,j:ya});const [v,l]=g.g.split('@'),mi=Math.max(1,Math.round(q/6e4));avLanza(`${ciu(v)} – ${ciu(l)} empieza en ${mi} ${mi==1?'minuto':'minutos'}`,g.x?'El más probable: '+g.x:'Mira cómo quedaron los quintetos.',g.g)}};
+setInterval(avMira,2e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(avMira,900)});
+const avPinta=()=>{const a=avG(),f=hoyL(),j=avPar().filter(g=>!corre(g)&&avIni(g)>Date.now()),neg=avPuede()&&Notification.permission=='denied',ios=/iP(hone|ad|od)/.test(navigator.userAgent);$('camp').classList.toggle('si',!!a.on);$('camp').setAttribute('aria-label',a.on?'Avisos de partidos: activados':'Avisos de partidos: apagados');
+$('avb').innerHTML=`<button type="button" class="avt" role="switch" aria-checked="${!!a.on}" data-av="on"><span><b>Avisarme antes de cada partido</b><small>${a.on?`Te aviso ${a.m} minutos antes, con el pick más probable.`:'Está apagado.'}</small></span><i></i></button>
+${a.on?`<div class="avm" role="group" aria-label="Cuánto antes">${[5,15,30,60].map(m=>`<button type="button" class="${a.m==m?'on':''}" aria-pressed="${a.m==m}" data-avm="${m}">${m==60?'1 hora':m+' min'}</button>`).join('')}</div>`:''}
+${neg?'<p class="avn">Tu teléfono tiene bloqueados los avisos de esta app. Actívalos en los ajustes del navegador o de la app. Mientras tanto salen dentro de la app.</p>':!avPuede()?`<p class="avn">${ios?'En iPhone, primero descarga la app a tu pantalla de inicio. Hasta entonces el aviso sale dentro de la app.':'Este navegador no deja mandar avisos. Salen dentro de la app.'}</p>`:''}
+${a.on&&j.length?`<div><h3>Partidos de hoy</h3><div class="avl">${j.map(g=>{const [v,l]=g.g.split('@'),s=!a.no.includes(f+g.g);return `<button type="button" role="switch" aria-checked="${s}" data-avg="${esc(g.g)}">${escudo(v,22)}${escudo(l,22)}<b>${esc(ciu(v))} – ${esc(ciu(l))}</b><span class="nu">${esc(g.h)}</span><i></i></button>`}).join('')}</div></div>`:''}
+<div class="avc"><h3>Para que te avise con la app cerrada</h3><p>El aviso de arriba solo sale con la app abierta. Pasa los partidos al calendario de tu teléfono y él te avisa 15 minutos antes, aunque no la abras.</p>${j.length?`<a class="bt" href="datos/avisos/${f}.ics" target="_blank" rel="noopener">Pasar ${j.length==1?'el partido':`los ${j.length} partidos`} a mi calendario</a><p class="soft">Se abre tu calendario y tú confirmas. Hazlo una vez al día.</p>`:'<p class="soft">Hoy ya no quedan partidos por empezar.</p>'}</div>`};
+const avAbre=()=>{avPinta();$('avisos').showModal();$('avb').scrollTop=0};
+$('camp').onclick=avAbre;$('avx').onclick=()=>$('avisos').close();$('avisos').addEventListener('click',async e=>{if(e.target==$('avisos')){$('avisos').close();return}const b=e.target.closest('[data-av],[data-avm],[data-avg]');if(!b)return;const a=avG();
+if(b.dataset.av){if(a.on)avS({on:0});else{avS({on:1});if(avPuede()&&Notification.permission=='default')try{await Notification.requestPermission()}catch(e){}if(avPuede()&&Notification.permission=='granted')avLanza('Avisos activados',`Te aviso ${avG().m} minutos antes de cada partido.`,'prueba')}}
+else if(b.dataset.avm)avS({m:+b.dataset.avm});else{const k=hoyL()+b.dataset.avg;avS({no:a.no.includes(k)?a.no.filter(x=>x!=k):[...a.no.filter(x=>x.startsWith(hoyL())),k]})}
+const s=b.dataset.av?'[data-av]':b.dataset.avm?`[data-avm="${b.dataset.avm}"]`:`[data-avg="${CSS.escape(b.dataset.avg)}"]`;avPinta();$('avb').querySelector(s)?.focus({preventScroll:true});avMira()});
+$('camp').classList.toggle('si',!!avG().on);
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
 if(ARM&&(b=q('#filas [data-ab]'))&&TAB!='combinadas'){alterna(busca(b.dataset.ab));const y=b.dataset.ab;pintaP();$('filas').querySelector(`[data-ab="${CSS.escape(y)}"]`)?.focus({preventScroll:true});return}
 if(b=q('[data-ex]')){const k=b.dataset.ex;EXP[k]=!EXP[k];const h=b.closest('.exp');h.outerHTML=expl(k);document.querySelector(`[data-ex="${k}"]`)?.focus({preventScroll:true});return}
