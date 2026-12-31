@@ -11,8 +11,8 @@ export const abre=T=>{const l={},mm={},e={};for(const [n,g] of Object.entries(T.
 for(const s of n.split(' - ')){const v=(g.e?.['Total de Puntos '+s]||[]).filter(x=>x[0].startsWith('Más de ')).map(x=>[parseFloat(x[0].slice(7)),x[1]]).sort((a,b)=>a[0]-b[0])[0];if(v)e[eqN(s)]=v}}return {l,mm,e}};
 // con el porcentaje de cada línea (casa 80, nosotros 20). X = proyección de cada jugador por nombre; mv = cuánto movería la casa esa línea si cambió el quinteto después de leerla
 export const sale=(T,ix,X,mv=()=>0)=>{const o={f:T.f,h:T.h,g:{}},pc=p=>Math.max(1,Math.min(98,Math.round(100*p)));for(const [n,g] of Object.entries(T.g)){const G=clave(n),j=[];for(const [p,q] of Object.entries(g.j||{})){const x=X[nz(p)],v=Object.values(ix.P).find(z=>nz(z.n)==nz(p)),t=x?.t||v?.t||'',mm={},l={};
-for(const [k,[y1,a,b]] of Object.entries(q.mm||{})){const y0=k=='DD'||k=='TD'?.5:y1,y=Math.ceil(y0),ex=F[k]?0:1,pro=x&&(F[k]||MC.X[k])?MC.pr(ix,x,k,y):null;if(!a||!b){mm[k]=[y0,a,b];continue}const dm=mv(p,k,y),h1=MC.corre(MC.casa(a,b,1,ex),dm),h2=MC.corre(MC.casa(b,a,-1,ex),-dm),p1=pro==null?h1:MC.une(pro,h1),p2=pro==null?h2:MC.une(1-pro,h2);mm[k]=[y0,a,b,pc(p1/(p1+p2))]}
-for(const [k,L] of Object.entries(q.l||{}))l[k]=L.map(([y,c])=>{const h=MC.corre(MC.casa(c),mv(p,k,y)),pro=x&&(F[k]||MC.X[k])?MC.pr(ix,x,k,y):null;return [y,c,pc(pro==null?h:MC.une(pro,h))]});
+for(const [k,[y1,a,b]] of Object.entries(q.mm||{})){const y0=k=='DD'||k=='TD'?.5:y1,y=Math.ceil(y0),ex=F[k]?0:1,pro=x&&(F[k]||MC.X[k])?MC.pr(ix,x,k,y):null;if(!a||!b){mm[k]=[y0,a,b];continue}const dm=mv(p,k,y),h1=MC.corre(MC.casa(a,b,1,ex),dm),h2=MC.corre(MC.casa(b,a,-1,ex),-dm),p1=pro==null?h1:MC.unx(x,k,pro,h1),p2=pro==null?h2:MC.unx(x,k,1-pro,h2,-1);mm[k]=[y0,a,b,pc(p1/(p1+p2))]}
+for(const [k,L] of Object.entries(q.l||{}))l[k]=L.map(([y,c])=>{const h=MC.corre(MC.casa(c),mv(p,k,y)),pro=x&&(F[k]||MC.X[k])?MC.pr(ix,x,k,y):null;return [y,c,pc(pro==null?h:MC.unx(x,k,pro,h))]});
 j.push([p,t,x?.isT?1:0,mm,l])}
 o.g[G]={j,...(g.e?{e:g.e,h:g.h,o:g.o}:{})}}return o};
 // ---- qué salió
