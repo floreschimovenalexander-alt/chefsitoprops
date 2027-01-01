@@ -79,7 +79,9 @@ const WX={s:[15,1,60,.049,1.071,1.157],to:[15,1,60,.03,1.092,1.753],pf:[80,1,60,
 const nbx=(mu,y,r)=>{const p=r/(r+mu);let c=0,t=p**r;for(let i=0;i<y;i++){c+=t;t*=(r+i)/(i+1)*(1-p)}return 1-c},vmx=(g,f,H)=>{const w=.5**(1/H);let a=0,b=0;for(const z of g){a=a*w+f(z);b=b*w+1}return a/b};
 const dejaX=(ix,op,k)=>{const C=ix.dx??={};if(!C[k]){const a={},f=MC.X[k];let t=0,n=0;for(const v of Object.values(ix.P))for(const z of v.g)a[z.o]=(a[z.o]||0)+f(z.x);for(const o in a){t+=a[o];n+=ix.T[o].length}const m=t/n;C[k]=Object.fromEntries(Object.keys(a).map(o=>[o,(a[o]+10*m)/(ix.T[o].length+10)/m]))}return C[k][op]??1};
 MC.mediaX=(ix,x,k)=>{const [H,rv]=WX[k],f=MC.X[k];return Math.max(.05,vmx(x.g,z=>f(z.x),H)/vmx(x.g,z=>z.m,H)*x.min*dejaX(ix,x.op,k)**rv)};
-MC.prX=(ix,x,k,y)=>{const [,,r,a,b,c]=WX[k],f=MC.X[k],p0=lmt(nbx(MC.mediaX(ix,x,k),y,r)),te=x.g.filter(z=>f(z.x)>=y).length/x.g.length;const q=a+b*lgt(p0)+c*(te-p0),[a2,b2]=MC.W10.x[k]||[0,1];return sgm(a2+b2*q)};
+// robos, tapones y pérdidas: cuando decíamos 90 pasaba 87 y cuando decíamos 65 en 1+ robo, 60. Ajustado con 11 temporadas (109 269 jugador-partido, 2015-16 a 2025-26)
+MC.W11={bl1:[.032,.978,-.406],s1:[-.14,.84,0],s2:[.17,.974,-.35],sb1:[-.282,.864,0],sb2:[-.022,.934,-.36],to2:[.059,.822,-.304],to3:[.144,.859,-.108]};
+MC.prX=(ix,x,k,y)=>{const [,,r,a,b,c]=WX[k],f=MC.X[k],p0=lmt(nbx(MC.mediaX(ix,x,k),y,r)),te=x.g.filter(z=>f(z.x)>=y).length/x.g.length;const q=a+b*lgt(p0)+c*(te-p0),[a2,b2]=MC.W10.x[k]||[0,1],v=a2+b2*q,w=MC.W11[k+y];return sgm(w?-(w[0]-w[1]*v+w[2]*Math.max(0,-v-1.2)):v)};
 MC.val=(k,z)=>F[k]?F[k](z):MC.X[k](z.x);MC.pr=(ix,x,k,y)=>F[k]?x.pr(k,y):MC.prX(ix,x,k,y);
 // picks automáticos: titulares fijos, línea cerca de la media, un pick por jugador y dos por mercado
 MC.DM={P:5,R:2.5,A:2.5,t:9,RA:3,PRA:7};
