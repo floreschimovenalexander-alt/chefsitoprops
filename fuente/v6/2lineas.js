@@ -41,7 +41,7 @@ $('frase').textContent=!v.length?'':ok+no?`${cpl(ok)}, ${fal(no)}${v.length-ok-n
 $('h-picks').innerHTML=!v.length||ARM?'':expl('elegir');
 if(!v.length)return `<div class="vacio"><h3>${F0==hoyL()?'Todavía no hay':'Ese día no hubo'}</h3><p>Aparecen durante el día, cuando se leen las líneas.</p></div>`;
 const ps=DIA.partidos.map(g=>{const y=x.filter(p=>p.g==g.g);return y.length?caja(g,y):''}).join('');
-return (t.length?cab3('Los que suenan',su(t)+'Los dan otros analistas y pasan nuestro cálculo.'+(h[1]&&F0==hoyL()?` Antes: ${h[0]} de ${h[1]}.`:''))+gr(orden(t),'g'):'')+(ps?cab3('Podrían ponerse',su(x)+'Lo mejor de todas las líneas de la casa, hasta ocho por partido.')+ps:'')};
+return (t.length?cab3('Los que suenan',su(t)+'Los dan otros analistas y pasan nuestro cálculo.'+(h[1]&&F0==hoyL()?` Antes: ${h[0]} de ${h[1]}.`:''))+gr(orden(t),'g'):'')+(ps?cab3('Podrían ponerse',su(x)+'Lo mejor de las demás líneas de la casa. Casi todas son "menos de".')+ps:'')};
 const pTodas=()=>{const D=LIN[F0];pideL();chips([],'','data-x');
 if(!D){$('h-picks').innerHTML='';$('frase').textContent=D===null?'':'Cargando las líneas…';return D===null?`<div class="vacio"><h3>${F0==hoyL()?'Todavía no se leen':'Ese día no se guardaron'}</h3><p>${F0==hoyL()?'Las líneas de hoy se cargan antes de los partidos.':'Se guardan completas desde el 27 de diciembre.'}</p></div>`:'<div class="sk al"></div><div class="sk al"></div>'}
 const S=sumaL(D);
