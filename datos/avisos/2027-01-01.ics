@@ -1,0 +1,91 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chefsito Props//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chefsito Props
+BEGIN:VEVENT
+UID:2027-01-01-SAS-WAS@chefsitoprops
+DTSTAMP:20270101T120000Z
+DTSTART:20270101T220000Z
+DTEND:20270102T003000Z
+SUMMARY:San Antonio – Washington
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-ORL-DET@chefsitoprops
+DTSTAMP:20270101T120000Z
+DTSTART:20270102T003000Z
+DTEND:20270102T030000Z
+SUMMARY:Orlando – Detroit
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-LAC-TOR@chefsitoprops
+DTSTAMP:20270101T120000Z
+DTSTART:20270102T003000Z
+DTEND:20270102T030000Z
+SUMMARY:LA Clippers – Toronto
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-PHI-MIL@chefsitoprops
+DTSTAMP:20270101T120000Z
+DTSTART:20270102T010000Z
+DTEND:20270102T033000Z
+SUMMARY:Philadelphia – Milwaukee
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-DAL-HOU@chefsitoprops
+DTSTAMP:20270101T120000Z
+DTSTART:20270102T013000Z
+DTEND:20270102T040000Z
+SUMMARY:Dallas – Houston
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-01-BOS-UTA@chefsitoprops
+DTSTAMP:20270101T120000Z
+DTSTART:20270102T023000Z
+DTEND:20270102T050000Z
+SUMMARY:Boston – Utah
+DESCRIPTION:Mira los picks y los quintetos en Chefsito Props.
+URL:https://floreschimovenalexander-alt.github.io/chefsitoprops/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Empieza en 15 minutos
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
