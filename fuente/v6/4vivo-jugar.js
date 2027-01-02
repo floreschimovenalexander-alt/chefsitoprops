@@ -1,0 +1,31 @@
+// ================= en vivo: cómo va a terminar y qué conviene mirar ahora (cálculo de robot/vivo.js)
+const LV={},VK={};const KV=[['P','Puntos'],['R','Rebotes'],['A','Asistencias'],['t','Triples']];
+// situación del partido: minutos jugados, total y favorito de antes, ventaja de cada uno
+const sitV=id=>{const g=gst(id);if(g.st!='vivo'||g.el==null||!g.tot||!g.pv)return null;const f=favo(g);return {g,el:g.el,tot:+g.tot,va:+g.mv+ +g.ml,sp:t=>!f?0:f[0]==t?f[1]:-f[1],dif:t=>(t==g.v?1:-1)*(g.mv-g.ml)}};
+const boxV=(s,t,n)=>hallar(Object.values(BOX[s.g.g]?.[t]||{}),n);
+const estV=(s,t,x,b)=>({ms:{P:x[2],R:x[3],A:x[4],t:x[5]},vs:{P:b.P,R:b.R,A:b.A,t:b.t},el:s.el,sp:s.sp(t),dif:s.dif(t),pf:b.pf||0});
+const pK=(k,y,e,p0)=>VI.jug(k,y,e.ms[k]!=null?{...e,m:e.ms[k],va:e.vs[k]}:{...e,va:[...k].reduce((a,c)=>a+e.vs[c],0)},p0);
+// probabilidad de un pick con el partido empezado; null si todavía no se puede decir
+const pVivo=p=>{const s=sitV(p.g);if(!s||!p.p||raro(p)||p.k=='DD'||s.el<1)return null;const t=eqDe(p),y=Math.ceil(p.l),p0=(p.u?100-p.p:p.p)/100;let q;
+if(p.k=='TP')q=VI.mas(VI.equipo({tot:s.tot,sp:s.sp(t),va:t==s.g.v?+s.g.mv:+s.g.ml,el:s.el,dif:s.dif(t)}),y-.5);else if(p.k=='WIN')q=VI.gana({sp:s.sp(t),dif:s.dif(t),el:s.el});
+else{const x=(s.g.pv[t]||[]).find(x=>nz(x[0])==nz(p.n)),b=boxV(s,t,p.n)||(s.el<14?{P:0,R:0,A:0,t:0,pf:0}:null);if(!x||!b)return null;const e=estV(s,t,x,b);if(['P','R','A','t','RA','PRA','PR','PA'].includes(p.k))q=pK(p.k,y,e,p0);else{const v=valor(p);if(typeof v!='number')return null;q=VI.otra(y,p0,{va:v,el:s.el,sp:e.sp,dif:e.dif,pf:e.pf})}}
+return Math.round(100*Math.min(.99,Math.max(.01,p.u?1-q:q)))};
+// los que pueden seguir jugando normal: ni con problemas de faltas ni con pocos minutos para la hora que es
+const sigue=(s,x,b)=>b&&b.m>0&&(b.pf||0)<5&&!(s.el<24&&b.pf>=4)&&!(s.el<36&&b.pf>=5)&&(b.pf||0)<s.el/12+2.2&&(s.el<12||b.m>=.5*x[1]*s.el/48);
+const jugV=(s,k)=>{const o=[];for(const t of [s.g.v,s.g.l])for(const x of s.g.pv[t]||[]){if(x[1]<22)continue;const b=boxV(s,t,x[0]);if(!b)continue;const e=estV(s,t,x,b),va=e.vs[k],z=VI.resta(k,{...e,m:e.ms[k],va}),li=q=>{let L=0,P=0;for(let y=va+1;y<va+45;y++){const p=pK(k,y,e);if(p<q)break;L=y;P=p}return L?[L,Math.round(100*P)]:null};o.push({t,n:x[0],va,m:x[2+['P','R','A','t'].indexOf(k)],fin:va+z.mu,...((a,b)=>({a,b:a&&b&&b[0]==a[0]?null:b}))(li(.78),li(.58)),ok:sigue(s,x,b),pf:b.pf||0,tit:x[6]})}return o.sort((a,b)=>b.fin-a.fin)};
+const totV=s=>{const z=VI.total({tot:s.tot,va:s.va,el:s.el,dif:s.g.mv-s.g.ml}),me=Math.floor(z.mu)+.5;let a=me,b=me;while(VI.mas(z,a)<.6)a--;while(1-VI.mas(z,b)<.6)b++;return {z,mas:a,men:b}};
+// la jugada: el titular más firme en puntos y el total con 60% o más. Juntos salen unos 2 puntos más que multiplicarlos
+const dupla=s=>{const T=totV(s),c=jugV(s,'P').filter(x=>x.ok&&x.tit&&x.a&&x.m>=11&&x.a[0]>=10&&x.a[1]<=93).sort((a,b)=>b.a[1]-a.a[1]||b.m-a.m)[0];if(!c)return null;const q=VI.mas(T.z,T.mas);return {c,T,q:Math.round(100*q),j:Math.round(100*Math.min(c.a[1]/100,c.a[1]/100*q+.02))}};
+const avisoV=s=>{const f=favo(s.g);if(!f)return '';const d=s.dif(f[0]),m=Math.abs(VI.margen({sp:f[1],dif:d,el:s.el}));if(m>=17&&s.el>=18)return 'Va camino de paliza: los titulares pueden sentarse temprano. Cuidado con los de más.';if(f[1]>=5&&d<=-6)return `${ciu(f[0])} era favorito y va perdiendo. En esos partidos sus titulares hacen cerca de 10% más en lo que falta.`;return ''};
+const puedeV=s=>s&&s.el>=3&&s.el<=43;
+const tarV=id=>{const s=sitV(id);if(!puedeV(s))return '';const T=totV(s),l=LV[id]??T.mas,q=Math.round(100*VI.mas(T.z,l)),k=VK[id]||'P',J=jugV(s,k).slice(0,8),d=dupla(s),av=avisoV(s);
+return `<div class="card vj"><h3>En vivo: cómo va a terminar</h3><p class="no1">Lo que llevan más lo normal de lo que falta. Cambia con cada jugada.</p>
+<div class="vt"><b class="nu">${Math.round(T.z.mu)}</b><span>puntos en total<small>Van ${s.va}</small></span></div>
+<div class="vl"><button type="button" data-lv="${esc(id)}|-1" aria-label="Bajar la línea">−</button><b class="nu">${l}</b><button type="button" data-lv="${esc(id)}|1" aria-label="Subir la línea">+</button><span class="${q>=58?'v':''}">Más <b class="nu">${q}%</b></span><span class="${q<=42?'v':''}">Menos <b class="nu">${100-q}%</b></span></div>
+${av?`<p class="va">${esc(av)}</p>`:''}
+${d?`<div class="vd"><small>Para jugar juntas</small><p><b>${esc(d.c.n)} ${d.c.a[0]}+ puntos</b> ${d.c.a[1]}%, lleva ${d.c.va}</p><p><b>Más de ${d.T.mas}</b> ${d.q}%, van ${s.va}</p><em>Las dos: ${d.j}%</em></div>`:''}
+<div class="chips vk">${KV.map(([c,t])=>`<button type="button" class="${c==k?'on':''}" data-vk="${esc(id)}|${c}" aria-pressed="${c==k}">${t}</button>`).join('')}</div>
+<div class="vg"><span></span><small>Lleva</small><small>Va para</small><small>Firme</small><small>Probable</small>${J.map(x=>`<span class="${x.ok?'':'md'}"><b>${esc(ape(x.n))}</b><small>${esc(x.t)}${x.ok?'':x.pf>=4?', '+x.pf+' faltas':', pocos minutos'}</small></span><b class="nu">${x.va}</b><b class="nu">${k=='P'?Math.round(x.fin):x.fin.toFixed(1)}</b><i class="v">${x.ok&&x.a?x.a[0]+'+':'–'}${x.ok&&x.a?`<small>${x.a[1]}%</small>`:''}</i><i>${x.ok&&x.b?x.b[0]+'+':'–'}${x.ok&&x.b?`<small>${x.b[1]}%</small>`:''}</i>`).join('')}</div>
+<p class="soft nt">Si la casa te pide una línea más alta que esta, déjala pasar.</p></div>`};
+// en el inicio: los partidos que se están jugando, con su jugada de ahora
+const ahoraV=()=>{const S=DIA.partidos.map(g=>sitV(g.g)).filter(puedeV);if(!S.length)return '';return cab3('Para jugar ahora','Lo más probable de cada partido en juego. Se calcula con cada jugada.')+`<div class="rail vra">${S.map(s=>{const d=dupla(s),T=d?.T||totV(s),g=s.g;return `<button type="button" class="vc" data-ab="${esc(g.g)}"><span class="vch">${escudo(g.v,26)}<b class="nu">${esc(g.mv)} – ${esc(g.ml)}</b>${escudo(g.l,26)}<small>${esc(g.t)}</small></span>${d?`<span class="vcl"><b>${esc(ape(d.c.n))} ${d.c.a[0]}+ puntos</b><em class="nu">${d.c.a[1]}%</em><small>Lleva ${d.c.va}</small></span>`:''}<span class="vcl"><b>Más de ${T.mas}</b><em class="nu">${Math.round(100*VI.mas(T.z,T.mas))}%</em><small>Van ${s.va}, va para ${Math.round(T.z.mu)}</small></span>${d?`<span class="vcj">Juntas: ${d.j}%</span>`:''}</button>`}).join('')}</div>`};

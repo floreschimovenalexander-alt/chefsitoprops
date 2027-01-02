@@ -1,6 +1,8 @@
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
 if(ARM&&(b=q('#filas [data-ab]'))&&TAB!='combinadas'){alterna(busca(b.dataset.ab));const y=b.dataset.ab;pintaP();$('filas').querySelector(`[data-ab="${CSS.escape(y)}"]`)?.focus({preventScroll:true});return}
 if(b=q('[data-ex]')){const k=b.dataset.ex;EXP[k]=!EXP[k];const h=b.closest('.exp');h.outerHTML=expl(k);document.querySelector(`[data-ex="${k}"]`)?.focus({preventScroll:true});return}
+if(b=q('[data-lv]')){const [g,d]=b.dataset.lv.split('|'),s=sitV(g);if(s){LV[g]=(LV[g]??totV(s).mas)+ +d;ficha();$('ficha').querySelector(`[data-lv="${CSS.escape(b.dataset.lv)}"]`)?.focus({preventScroll:true})}return}
+if(b=q('[data-vk]')){const [g,k]=b.dataset.vk.split('|');VK[g]=k;ficha();$('ficha').querySelector(`[data-vk="${CSS.escape(b.dataset.vk)}"]`)?.focus({preventScroll:true});return}
 if(b=q('[data-cin]')){location.hash='partidos/'+encodeURIComponent(b.dataset.cin);return}
 if(q('[data-tod]')){const v=todoA();for(const g of DIA.partidos)PLG[g.g]=v;pintaP();return}
 if(b=q('[data-bo2]')){ABR=b.dataset.bo2;pintaP();$('b-'+ABR)?.scrollIntoView({block:'start',behavior:'smooth'});return}
